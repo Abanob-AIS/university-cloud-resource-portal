@@ -3,7 +3,7 @@
 **Region:** `<AWS_REGION>` (`us-east-1` in the project)
 **Target:** one EC2 `t3.medium` instance running two Docker Compose services, with PostgreSQL data on a separate encrypted EBS volume and attachments in a private S3 bucket.
 
-> **Scope and honesty.** This guide is a reproducible sequence for a future authorized AWS Academy Learner Lab session. It is not a claim that these commands were run while this public release was prepared. Historical deployment evidence is not included in this public release. Replace every `<PLACEHOLDER>` before use. Operations that create or run resources may incur AWS charges.
+> **Scope and honesty.** This guide is a reproducible sequence for a future authorized AWS Academy Learner Lab session. It is not a claim that these commands were run while this documentation package was prepared. Historical deployment evidence is in `submission/milestone-c/evidence/` and `submission/milestone-b/evidence/`. Replace every `<PLACEHOLDER>` before use. Operations that create or run resources may incur AWS charges.
 
 > **Do not create IAM users, roles or policies.** The Learner Lab provides `LabInstanceProfile` and `LabRole`. Do not delete them. Do not open SSH; use Systems Manager. Do not publish PostgreSQL port 5432.
 

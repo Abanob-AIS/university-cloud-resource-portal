@@ -10,6 +10,8 @@ tests/
 docs/
 scripts/
 infrastructure/
+submission/
+architecture/
 .terraform/
 **/.terraform/
 *.tfstate

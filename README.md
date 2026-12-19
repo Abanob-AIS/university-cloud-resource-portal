@@ -8,7 +8,7 @@ A containerised **Flask 3 + Gunicorn + PostgreSQL 16** web application for simul
 
 > **Scope note.** The six server records (`lab-cpu-01`, `lab-cpu-02`, `lab-gpu-01`, `lab-mem-01`, `lab-legacy-01`, `lab-arm-01`) are **simulated inventory rows** in PostgreSQL. The portal does not start, stop or create EC2 instances for students. The AWS work is the hosting platform for the portal itself.
 
-> **Public release note.** This repository contains the source code and public documentation. The private academic evidence package, student names, University IDs, AWS account identifiers, resource identifiers and screenshots are not included. The project was produced by a seven-student course team; individual contribution records stay in the private academic submission.
+> **Repository contents.** This repository contains the source code, documentation and the CSE363 submission package under [`submission/`](submission/README.md): Milestone A, B and C reports and evidence, the contribution log and the AI-assistance declaration. The submitted reports and evidence include student names, University IDs, AWS account and resource identifiers, and screenshots.
 
 ---
 
@@ -324,9 +324,22 @@ Do not create IAM users, roles or policies. Do not open TCP 22. Do not publish T
 
 The suite uses a disposable PostgreSQL 16 database whose name ends in `_test`. A collection-time guard refuses any other database name and refuses production-like hosts.
 
+The Compose `db` service does not publish port 5432, so start a separate disposable PostgreSQL container on port 5439:
+
 ```bash
+docker run -d --name cse363-test-db \
+  -e POSTGRES_USER=portal -e POSTGRES_PASSWORD=devtest -e POSTGRES_DB=cloud_portal_test \
+  -p 127.0.0.1:5439:5432 postgres:16-alpine
+
+# Wait until PostgreSQL is ready.
+docker exec cse363-test-db pg_isready -U portal -d cloud_portal_test
+
+# Run the suite from the repository root.
 TEST_DATABASE_URL=postgresql+psycopg2://portal:devtest@127.0.0.1:5439/cloud_portal_test \
   pytest -q tests
+
+# Remove the disposable test container when finished.
+docker rm -f cse363-test-db
 ```
 
 Expected result: **89 passed, 0 failed, 0 skipped**.
@@ -357,9 +370,11 @@ The booking tests include:
 | T5 | EBS snapshot can be restored | VERIFIED |
 | T6 | Network boundaries and IAM allow/deny both behave as designed | VERIFIED |
 | T7 | CLI automation repeats across services | VERIFIED |
-| T8 | A failure can be diagnosed and recovered | VERIFIED |
+| T8 | A failure can be diagnosed and recovered | VERIFIED (with limitation) |
 
-Detailed evidence transcripts are not included in this public release.
+T8 limitation: recovery of a stopped database is verified (503 → 200 in 13.45 s, data intact). In the 16 December 2026 local check, `docker kill` of the web container did not auto-restart it; `docker compose up -d` restored it. The cause was not captured with `docker inspect`.
+
+Detailed evidence transcripts are in [`submission/milestone-c/evidence/`](submission/milestone-c/evidence/) and [`submission/milestone-b/evidence/`](submission/milestone-b/evidence/). The final report's Appendix A maps each requirement to its files.
 
 ---
 
@@ -526,6 +541,7 @@ The Learner Lab refuses custom IAM creation and refuses to show the JSON of its 
 11. The Terraform configuration is not proof that Terraform originally created all infrastructure; the saved plan was a refresh of existing resources. Terraform state and plan binaries are excluded.
 12. The private subnet is empty on purpose. PostgreSQL is not in the private subnet.
 13. A manual `docker kill` of the web container may not auto-restart it; run `docker compose up -d` to restore it and check `/healthz`.
+14. Oversized upload: the 16 December 2026 browser observation (a connection-aborted page) is owner-reported and has no saved file. The automated test accepts either HTTP 413 or the message `exceeds the maximum size`.
 
 ### 17.2 Future improvements
 

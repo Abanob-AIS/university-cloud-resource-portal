@@ -59,7 +59,9 @@
 | T5 EBS snapshot and restore | **VERIFIED** |
 | T6 network boundaries and IAM allow/deny | **VERIFIED** |
 | T7 CLI automation | **VERIFIED** |
-| T8 failure and recovery | **VERIFIED** |
+| T8 failure and recovery | **VERIFIED (with limitation)** |
+
+T8 limitation: recovery of a stopped database is verified (503 → 200 in 13.45 s, data intact). In the 16 December 2026 local check, `docker kill` of the web container did not auto-restart it; `docker compose up -d` restored it. The cause was not captured with `docker inspect`.
 
 ## 4. Numbers used in the report, and their source
 
@@ -102,6 +104,7 @@
 - No reviewed IAM policy JSON for `LabRole`, and no claim that `LabRole` is least privilege; it has seven managed policies, including EKS and ECR policies the application does not use.
 - No claim that the CloudWatch alarm in the reference estimate was deployed; `describe-alarms` returned no metric alarms on 16 December 2026.
 - No claim that owner-reported 16 December 2026 items have saved files; they are labelled owner-reported in `evidence/final_2026-12-16/VERIFICATION_SUMMARY_2026-12-16.md`.
+- No claim that the oversized-upload browser response is verified by a file: the 16 December 2026 connection-aborted page is owner-reported, and the automated test accepts either HTTP 413 or the message `exceeds the maximum size`.
 - No claim that the 16 December 2026 `aws_checks.sh` output proves the EC2 `LabRole` ran the commands (it is the local operator `voclabs` session), that only one snapshot exists overall, that ports 22 and 5432 are blocked (separate network evidence covers that), that the 150.7 MB S3 archive contents were checked, that an attachment was uploaded or downloaded, or that snapshot restore was tested on 16 December 2026.
 - No invoice, and no proof that consumption is zero.
 - No live S3 upload during Phase 2.

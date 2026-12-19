@@ -1,8 +1,10 @@
 """Pytest fixtures.
 
 These tests run against a REAL PostgreSQL database (the same engine used in
-production). Set TEST_DATABASE_URL, e.g.:
-  postgresql+psycopg2://portal:devtest@127.0.0.1:5432/cloud_portal_test
+production). Set TEST_DATABASE_URL to a disposable test database, e.g.:
+  postgresql+psycopg2://portal:devtest@127.0.0.1:5439/cloud_portal_test
+Start the test container on port 5439 as shown in docs/TESTING.md (the
+Compose db service does not publish a host port).
 The schema (including the booking exclusion constraint) is rebuilt from the
 SQLAlchemy models before every test for isolation.
 """

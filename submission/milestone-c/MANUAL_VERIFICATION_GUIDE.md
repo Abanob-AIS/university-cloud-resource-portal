@@ -27,7 +27,7 @@
 ### Step 1 — Start the local stack (12 min, first time 20)
 
 ```bash
-cd source
+# Run from the repository root.
 cp .env.example .env      # fill SECRET_KEY, POSTGRES_PASSWORD, seed passwords
 docker compose up -d --build
 docker compose exec -T web flask db upgrade
@@ -71,9 +71,18 @@ docker compose exec -T db psql -U portal -d cloud_portal -c "select count(*) fro
 ### Step 5 — Full test suite (5 min)
 
 ```bash
-cd source
+# Start a disposable PostgreSQL container (Compose does not publish port 5432).
+docker run -d --name cse363-test-db \
+  -e POSTGRES_USER=portal -e POSTGRES_PASSWORD=devtest -e POSTGRES_DB=cloud_portal_test \
+  -p 127.0.0.1:5439:5432 postgres:16-alpine
+docker exec cse363-test-db pg_isready -U portal -d cloud_portal_test
+
+# Run from the repository root.
 TEST_DATABASE_URL=postgresql+psycopg2://portal:devtest@127.0.0.1:5439/cloud_portal_test \
   pytest -q
+
+# Remove the disposable test container when finished.
+docker rm -f cse363-test-db
 ```
 
 **Expected:** `89 passed`. The database name must end in `_test`, or a guard stops the run.

@@ -6,7 +6,7 @@
 
 ## Verified deployment topology
 
-Recorded account-specific values are not included in this public release. This overview uses placeholders.
+This overview uses placeholders. Recorded account-specific values and evidence are in `submission/milestone-c/` and `submission/milestone-b/`.
 
 1. **VPC and subnets** (`10.0.0.0/16`, `<AWS_REGION>`):
    - **Public subnet** (`10.0.1.0/24`, `us-east-1a`): associated with the public route table (`10.0.0.0/16 → local`, `0.0.0.0/0 → Internet Gateway`). Hosts the portal EC2 instance.

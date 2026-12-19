@@ -147,7 +147,7 @@ Rules:
 ## 6. Local Development Setup
 
 ```bash
-cd source
+# Run from the repository root.
 cp .env.example .env
 # Edit .env: set SECRET_KEY, POSTGRES_PASSWORD, SEED_ADMIN_PASSWORD,
 # SEED_STUDENT_PASSWORD. Keep STORAGE_BACKEND=local for a laptop.
@@ -566,10 +566,22 @@ Record the result. Do not use real student data.
 
 The suite uses a disposable PostgreSQL 16 database whose name ends in `_test`. A collection-time guard refuses any other database name and refuses production-like hosts.
 
+The Compose `db` service does not publish port 5432, so start a separate disposable PostgreSQL container on port 5439:
+
 ```bash
-cd source
+docker run -d --name cse363-test-db \
+  -e POSTGRES_USER=portal -e POSTGRES_PASSWORD=devtest -e POSTGRES_DB=cloud_portal_test \
+  -p 127.0.0.1:5439:5432 postgres:16-alpine
+
+# Wait until PostgreSQL is ready.
+docker exec cse363-test-db pg_isready -U portal -d cloud_portal_test
+
+# Run the suite from the repository root.
 TEST_DATABASE_URL=postgresql+psycopg2://portal:devtest@127.0.0.1:5439/cloud_portal_test \
   pytest -q tests
+
+# Remove the disposable test container when finished.
+docker rm -f cse363-test-db
 ```
 
 Latest recorded result: **89 passed, 0 failed, 0 skipped** in 63.53 s on 14 December 2026 (`evidence/pytest_final_2026-12-14.txt`). A clean clone re-ran the suite on 16 December 2026: **89 passed** in 69.97 s (`evidence/final_2026-12-16/powershell_2026-12-16_redacted.txt`). The earlier 13 December run passed 85 tests (`evidence/closure_validation_2026-12-13.txt`).
@@ -600,7 +612,9 @@ The booking tests include:
 | T5 | EBS snapshot can be restored | VERIFIED |
 | T6 | Network boundaries and IAM allow/deny both behave as designed | VERIFIED |
 | T7 | CLI automation repeats across services | VERIFIED |
-| T8 | A failure can be diagnosed and recovered | VERIFIED |
+| T8 | A failure can be diagnosed and recovered | VERIFIED (with limitation) |
+
+T8 limitation: recovery of a stopped database is verified (503 → 200 in 13.45 s, data intact). In the 16 December 2026 local check, `docker kill` of the web container did not auto-restart it; `docker compose up -d` restored it. The cause was not captured with `docker inspect`.
 
 The detailed evidence is in `evidence/` and `evidence/aws/`. The report's Appendix A maps each requirement to its files.
 
@@ -843,6 +857,7 @@ The operator screenshot is **not** an EC2 `LabRole` screenshot. The two identiti
 11. The saved Terraform output is a plan and refresh of existing resources, not proof that Terraform originally created all infrastructure. Terraform state and plan binaries are excluded.
 12. The private subnet is empty on purpose. PostgreSQL is not in the private subnet.
 13. In the 16 December 2026 local check, `docker kill` on the web container did not auto-restart it; `docker compose up -d` restored it and `/healthz` returned 200.
+14. Oversized upload: the 16 December 2026 browser observation (a connection-aborted page) is owner-reported and has no saved file. The automated test accepts either HTTP 413 or the message `exceeds the maximum size`.
 
 ### 17.2 Future improvements
 

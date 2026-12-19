@@ -4,14 +4,27 @@
 
 The suite uses a **real PostgreSQL 16** database, not SQLite. It needs a disposable database whose name ends in `_test`. A collection-time guard refuses any other database name and refuses production-like hosts.
 
+The Compose `db` service does not publish port 5432, so start a separate disposable PostgreSQL container on port 5439:
+
 ```bash
+docker run -d --name cse363-test-db \
+  -e POSTGRES_USER=portal -e POSTGRES_PASSWORD=devtest -e POSTGRES_DB=cloud_portal_test \
+  -p 127.0.0.1:5439:5432 postgres:16-alpine
+
+# Wait until PostgreSQL is ready.
+docker exec cse363-test-db pg_isready -U portal -d cloud_portal_test
+
+# Run the suite from the repository root.
 TEST_DATABASE_URL=postgresql+psycopg2://portal:devtest@127.0.0.1:5439/cloud_portal_test \
   pytest -q tests
+
+# Remove the disposable test container when finished.
+docker rm -f cse363-test-db
 ```
 
 Expected result: **89 passed, 0 failed, 0 skipped**.
 
-The test database is rebuilt from the SQLAlchemy models before every test, so the suite does not migrate or modify a production database.
+The test database is rebuilt from the SQLAlchemy models before every test, so the suite does not migrate or modify a production database. The database name must end in `_test`; the collection-time guard stops the run for any other name or a production-like host.
 
 ## 2. What the suite covers
 
@@ -73,9 +86,11 @@ INSTANCE_ID=<EC2_INSTANCE_ID> S3_BUCKET=<S3_BUCKET_NAME> bash scripts/aws_checks
 | T5 | EBS snapshot can be restored | VERIFIED |
 | T6 | Network boundaries and IAM allow/deny both behave as designed | VERIFIED |
 | T7 | CLI automation repeats across services | VERIFIED |
-| T8 | A failure can be diagnosed and recovered | VERIFIED |
+| T8 | A failure can be diagnosed and recovered | VERIFIED (with limitation) |
 
-Detailed evidence transcripts are not included in this public release.
+T8 limitation: recovery of a stopped database is verified (503 → 200 in 13.45 s, data intact). In the 16 December 2026 local check, `docker kill` of the web container did not auto-restart it; `docker compose up -d` restored it. The cause was not captured with `docker inspect`.
+
+Detailed evidence transcripts are in `submission/milestone-c/evidence/` and `submission/milestone-b/evidence/`. The final report's Appendix A maps each requirement to its files.
 
 ## 6. What not to do
 

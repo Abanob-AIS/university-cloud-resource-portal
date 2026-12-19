@@ -11,7 +11,7 @@ flowchart TB
 
         subgraph PUB["Public Subnet: subnet-001a90f152e47de76 (10.0.1.0/24 · us-east-1a)\nPublic RT: rtb-0445063f4cd58684b (0.0.0.0/0 -> igw)"]
             subgraph SG["Security Group: sg-0e0be26c2d2df33f1 (portal-web)\nInbound: TCP 80 (0.0.0.0/0) ONLY | Closed: TCP 22 & TCP 5432"]
-                subgraph EC2["Amazon EC2: i-0bc74fff2cdfe0f17 (t3.medium · AL2023 · Private 10.0.1.203 · Ephemeral IP e.g. 54.89.0.214)"]
+                subgraph EC2["Amazon EC2: i-0bc74fff2cdfe0f17 (t3.medium · AL2023 · Private 10.0.1.203 · Ephemeral Public IPv4)"]
                     subgraph COMPOSE["Docker Compose Internal Bridge Network: portal-net"]
                         WEB["cloud-portal-web-1\nFlask 3 + Gunicorn (2 workers)\n0.0.0.0:80 -> 80/tcp | uid=10001"]
                         DB["cloud-portal-db-1\npostgres:16-alpine (Migration 9c4d1e7a3b2f)\n5432/tcp Internal Only (Unpublished)"]

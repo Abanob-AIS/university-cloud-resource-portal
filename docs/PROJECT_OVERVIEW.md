@@ -47,7 +47,7 @@ One EC2 instance runs two Docker Compose services: a Flask/Gunicorn web containe
 - HTTP only; no TLS certificate.
 - R3 (IAM) is **met through the brief alternative**: the pre-provisioned `LabInstanceProfile`/`LabRole` is used, credentials are keyless through IMDSv2, and `iam:CreateUser` is denied. Limitation: `LabRole` has seven managed policies, including EKS and ECR policies the application does not use, so it is broader than least privilege. The Learner Lab also refuses to show its own customer-managed policy documents.
 - Cost figures are estimates, not invoices.
-- The public release omits student names, University IDs, AWS account identifiers, resource identifiers and private evidence transcripts.
+- The submission package under `submission/` includes the recorded student names, University IDs, AWS account and resource identifiers, and evidence transcripts.
 
 ## Where to read more
 

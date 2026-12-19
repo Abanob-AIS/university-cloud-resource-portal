@@ -2,7 +2,7 @@
 
 **Course:** CSE363 Cloud Computing · **Institution:** Alamein International University
 
-This public document uses placeholders: `<AWS_ACCOUNT_ID>`, `<S3_BUCKET_NAME>`, `<EC2_INSTANCE_ID>`. Recorded account-specific values and evidence transcripts are not included in this public release.
+This document uses placeholders: `<AWS_ACCOUNT_ID>`, `<S3_BUCKET_NAME>`, `<EC2_INSTANCE_ID>`. Recorded account-specific values and evidence transcripts are in `submission/milestone-c/`.
 
 ## 1. R3 status
 
