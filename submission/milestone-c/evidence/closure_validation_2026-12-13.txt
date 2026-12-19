@@ -1,0 +1,85 @@
+CSE363 Core Project Closure — fresh local validation
+Date run        : 2026-12-13
+Host            : Windows 11, Git Bash, Docker Desktop 29.9.3 (engine 29.9.3), Docker Compose v5.7.0
+Runner          : python:3.12-slim container (no local Python 3.12 on host)
+Database        : disposable container cse363-validate-pg (postgres:16-alpine, PostgreSQL 16.16), 127.0.0.1:5439
+WARNING         : this is a NEW run on 2026-12-13. It is not the 2026-12-10 run in pytest_full_run.txt.
+Production AWS  : not contacted. No .env, .aws or credentials file was read. Test .env was generated in a temp folder.
+
+=== 1. pytest, disposable PostgreSQL 16 ===
+$ TEST_DATABASE_URL=postgresql+psycopg2://portal:devtest@host.docker.internal:5439/cloud_portal_test python -m pytest -q
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+........................................................................ [ 84%]
+.............                                                            [100%]
+85 passed in 79.75s (0:01:19)
+
+=== 2. Alembic migration cycle on an empty database ===
+$ flask db upgrade ; flask db current ; flask db downgrade base ; flask db upgrade ; flask db current
+upgrade  -> 2b0258b11c6b (initial schema) -> 9c4d1e7a3b2f (Phase 2 flags): OK
+current  -> 9c4d1e7a3b2f (head)
+downgrade base -> 9c4d1e7a3b2f -> 2b0258b11c6b -> empty: OK
+upgrade again -> head: OK
+tables   -> ['alembic_version','attachments','booking_requests','booking_status_events','servers','usage_logs','users']
+
+=== 3. Docker Compose configuration ===
+$ docker compose config --quiet                              -> exit 0
+$ docker compose -f compose.yaml -f compose.ec2.yaml config --quiet -> exit 0 (PGDATA_HOST_BIND set)
+
+=== 4. Docker build and image secret/state exclusion ===
+build exit 0 (from the repository root, .dockerignore after the 2026-12-13 fix)
+image size = 330159533 bytes
+user in image        : portal
+/app contents        : .env.example .gitattributes app config.py instance migrations requirements.txt run.py
+forbidden-item check : find /app -name '*.zip' -o -name '.freebuff*' -o -name 'deliverables' -o -name '.env' -o -name '*.tfstate*' -o -name '.aws' -o -name '*.pem' -o -name '*.key'
+result               : 0 matches (CLEAN_IMAGE_VERIFIED)
+BEFORE the fix       : image 336 MB and /app contained deliverables/, .freebuff/, .freebuffignore
+
+=== 5. Compose stack (scripts/e2e_check.sh) ===
+cse363val-db-1  postgres:16-alpine            Up (healthy)  5432/tcp   <- no published port
+cse363val-web-1 cloud-portal-web:latest       Up (healthy)  0.0.0.0:8099->80/tcp
+$ docker port cse363val-db-1 5432 -> no public port '5432' published
+
+### target: http://127.0.0.1:8099 (no credentials are printed)
+
+### health endpoint
+{"status":"ok"}
+ OK
+
+### student login (alice@student.example)
+login -> 302 (302 expected)
+
+### student creates a booking request (server 1)
+booking created -> id 3 (parsed from Location header)
+
+### admin login (admin@example.edu)
+admin login -> 302
+
+### admin approves booking #3
+approve POST -> 302
+
+### isolation: student cannot reach admin pages
+student GET /admin/dashboard -> 403
+
+### isolation: other student cannot read alice@student.example's booking #3
+bob GET /student/bookings/3 -> 404
+
+E2E CHECK: ALL STEPS PASSED
+
+=== 6. Phase 2 management flow (10 checks, script saved next to this file) ===
+[PASS] /healthz 200
+[PASS] admin login 302
+[PASS] student created, one-time temp password shown
+[PASS] temp password not shown again after refresh
+[PASS] first login -> /change-password
+[PASS] guard blocks dashboard before change (302)
+[PASS] password changed (302), dashboard 200
+[PASS] booking #4 created and approved
+[PASS] deactivated student login rejected (403)
+[PASS] booking 4 preserved, admin search works
+
+PHASE 2 FLOW: ALL CHECKS PASSED
+
+=== 7. git diff --check ===
+exit 0 (only LF/CRLF notices; no whitespace errors)

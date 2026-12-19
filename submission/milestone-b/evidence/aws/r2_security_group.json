@@ -1,0 +1,64 @@
+﻿{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-0e0be26c2d2df33f1",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Allow outbound traffic for OS updates, Docker image pulls, SSM, and S3 API access",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "CSE363"
+                },
+                {
+                    "Key": "Application",
+                    "Value": "cse363-portal"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "demo"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "portal-web"
+                },
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                }
+            ],
+            "VpcId": "vpc-0075eda2dbbaa4cd1",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:463639139419:security-group/sg-0e0be26c2d2df33f1",
+            "OwnerId": "463639139419",
+            "GroupName": "portal-web",
+            "Description": "CSE363 University Cloud Portal web security group (HTTP 80 public, SSM administration, no DB port 5432)",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "Description": "Public HTTP access to Flask/Gunicorn MVP",
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}

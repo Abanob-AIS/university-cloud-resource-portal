@@ -1,0 +1,41 @@
+﻿NAMES                STATUS                    PORTS
+cloud-portal-web-1   Up 2 hours (healthy)      0.0.0.0:80->80/tcp, :::80->80/tcp
+cloud-portal-db-1    Up 14 minutes (healthy)   5432/tcp
+{"status":"ok"}
+
+ users 
+-------
+     4
+(1 row)
+
+ servers 
+---------
+       6
+(1 row)
+
+ bookings 
+----------
+        0
+(1 row)
+
+ attachments 
+-------------
+           0
+(1 row)
+
+    self.get_data(unreader, buf, stop=True)
+  File "/opt/venv/lib/python3.12/site-packages/gunicorn/http/message.py", line 260, in get_data
+    data = unreader.read()
+           ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/gunicorn/http/unreader.py", line 37, in read
+    d = self.chunk()
+        ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/gunicorn/http/unreader.py", line 64, in chunk
+    return self.sock.recv(self.mxchunk)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/gunicorn/workers/base.py", line 203, in handle_abort
+    sys.exit(1)
+SystemExit: 1
+[2026-12-07 22:21:10 +0000] [8] [INFO] Worker exiting (pid: 8)
+[2026-12-07 22:21:11 +0000] [2219] [INFO] Booting worker with pid: 2219
+

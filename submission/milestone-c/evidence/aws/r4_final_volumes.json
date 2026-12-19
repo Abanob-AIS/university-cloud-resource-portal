@@ -1,0 +1,14 @@
+﻿[
+    {
+        "VolumeId": "vol-0daae1de79e5263a8",
+        "Size": 8,
+        "State": "in-use",
+        "Device": "/dev/xvda"
+    },
+    {
+        "VolumeId": "vol-003dc4ec99ae8426f",
+        "Size": 10,
+        "State": "in-use",
+        "Device": "/dev/sdf"
+    }
+]

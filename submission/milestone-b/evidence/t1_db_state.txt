@@ -1,0 +1,17 @@
+=== DB state after T1 workflow (psql in db container) ===
+ id |        student        |   server   |       start_time       |        end_time        |  status  |             purpose             
+----+-----------------------+------------+------------------------+------------------------+----------+---------------------------------
+  1 | alice@student.example | lab-cpu-01 | 2026-01-15 09:00:00+00 | 2026-01-15 12:00:00+00 | approved | Simulation for CS210 coursework
+(1 row)
+
+ booking_request_id | from_status | to_status |          created_at           
+--------------------+-------------+-----------+-------------------------------
+                  1 | new         | pending   | 2026-12-03 18:30:36.386452+00
+                  1 | pending     | approved  | 2026-12-03 18:30:37.17648+00
+(2 rows)
+
+ booking_request_id |      actual_start      |       actual_end       |  status   
+--------------------+------------------------+------------------------+-----------
+                  1 | 2026-01-15 09:00:00+00 | 2026-01-15 12:00:00+00 | scheduled
+(1 row)
+

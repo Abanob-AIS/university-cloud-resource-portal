@@ -1,0 +1,60 @@
+﻿=== terraform fmt -check -recursive ===
+=== terraform validate ===
+Success! The configuration is valid.
+
+=== terraform plan -no-color -lock=false ===
+data.aws_ssm_parameter.al2023_ami[0]: Reading...
+aws_s3_bucket_public_access_block.attachments: Refreshing state... [id=cse363-portal-attachments-abanob-2026]
+aws_s3_bucket_versioning.attachments: Refreshing state... [id=cse363-portal-attachments-abanob-2026]
+aws_vpc.main: Refreshing state... [id=vpc-0075eda2dbbaa4cd1]
+aws_s3_bucket_server_side_encryption_configuration.attachments: Refreshing state... [id=cse363-portal-attachments-abanob-2026]
+data.aws_ssm_parameter.al2023_ami[0]: Read complete after 2s [id=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64]
+aws_route_table.private: Refreshing state... [id=rtb-053626ae3d2d124b9]
+aws_internet_gateway.main: Refreshing state... [id=igw-0a1e2d18ee146a25a]
+aws_subnet.private: Refreshing state... [id=subnet-074f5bef179373bbb]
+aws_subnet.public: Refreshing state... [id=subnet-001a90f152e47de76]
+aws_security_group.portal_web: Refreshing state... [id=sg-0e0be26c2d2df33f1]
+aws_ebs_volume.pgdata: Refreshing state... [id=vol-003dc4ec99ae8426f]
+aws_instance.portal: Refreshing state... [id=i-0bc74fff2cdfe0f17]
+aws_route_table_association.private: Refreshing state... [id=rtbassoc-087789d0b3ae1fc5f]
+aws_route_table.public: Refreshing state... [id=rtb-0445063f4cd58684b]
+aws_route_table_association.public: Refreshing state... [id=rtbassoc-057063bffa62cbb6f]
+aws_volume_attachment.pgdata: Refreshing state... [id=vai-3960085060]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_instance.portal has changed
+  ~ resource "aws_instance" "portal" {
+        id                                   = "i-0bc74fff2cdfe0f17"
+      ~ public_dns                           = "ec2-3-86-47-153.compute-1.amazonaws.com" -> "ec2-35-171-191-160.compute-1.amazonaws.com"
+      ~ public_ip                            = "3.86.47.153" -> "35.171.191.160"
+        tags                                 = {
+            "Name" = "cse363-portal"
+        }
+        # (38 unchanged attributes hidden)
+
+        # (9 unchanged blocks hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Changes to Outputs:
+  ~ ec2_public_dns         = "ec2-3-86-47-153.compute-1.amazonaws.com" -> "ec2-35-171-191-160.compute-1.amazonaws.com"
+  ~ ec2_public_ip          = "3.86.47.153" -> "35.171.191.160"
+  ~ portal_http_url        = "http://3.86.47.153" -> "http://35.171.191.160"
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

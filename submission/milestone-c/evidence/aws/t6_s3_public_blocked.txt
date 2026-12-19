@@ -1,0 +1,11 @@
+﻿HTTP/1.1 403 Forbidden
+x-amz-bucket-region: us-east-1
+Server: AmazonS3
+x-amz-request-id: FPX9099CQ7GJ0GTH
+x-amz-id-2: KM8jz96p27h2J9bFE9kokif0UOLYrJ8lAMJ0MHCIWSbwBW82ajapRIQLxvQhp6z7H/B+5zL9WaI=
+Content-Type: application/xml
+Transfer-Encoding: chunked
+Date: Mon, 07 Dec 2026 22:09:51 GMT
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>FPX9099CQ7GJ0GTH</RequestId><HostId>KM8jz96p27h2J9bFE9kokif0UOLYrJ8lAMJ0MHCIWSbwBW82ajapRIQLxvQhp6z7H/B+5zL9WaI=</HostId></Error>

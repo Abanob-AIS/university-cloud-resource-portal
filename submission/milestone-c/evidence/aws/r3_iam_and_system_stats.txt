@@ -1,0 +1,26 @@
+﻿=== SYSTEM RESOURCES ===
+ 22:04:33 up  1:09,  0 users,  load average: 0.15, 0.05, 0.02
+2
+               total        used        free      shared  buff/cache   available
+Mem:            3835         407        2821          15         607        3202
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  4.8G  3.2G  61% /
+/dev/nvme1n1    9.8G   48M  9.2G   1% /mnt/ebs-pgdata
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+c488732c4296   cloud-portal-web-1   0.01%     130.3MiB / 3.746GiB   3.40%     132kB / 139kB   54.6MB / 0B      4
+e9da4dfad92f   cloud-portal-db-1    0.00%     40.92MiB / 3.746GiB   1.07%     130kB / 125kB   32.5MB / 676kB   8
+=== IMDSv2 & ROLE ===
+IMDSv1 HTTP 401
+{
+    "UserId": "AROAWX4YL2RNZFMFZRXKU:i-0bc74fff2cdfe0f17",
+    "Account": "463639139419",
+    "Arn": "arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17"
+}
+container_sts_arn: arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17
+=== IAM DENIED TEST ===
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the CreateUser operation: User: arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17 is not authorized to perform: iam:CreateUser on resource: arn:aws:iam::463639139419:user/cse363-deny-test because no identity-based policy allows the iam:CreateUser action. Go to https://us-east-1.console.aws.amazon.com/iam/home?region=us-east-1#/authorization-details/6j52h673pgq51qwwffybvqp20 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 6j52h673pgq51qwwffybvqp20
+=== AWS CHECKS SCRIPT ===
+=== CLEANUP CHECKLIST SCRIPT ===
+

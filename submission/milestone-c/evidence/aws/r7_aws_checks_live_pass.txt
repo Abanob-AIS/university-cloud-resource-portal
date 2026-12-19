@@ -1,0 +1,61 @@
+﻿AWS CLI version : aws-cli/2.38.0 Python/3.9.25 Linux/6.18.65-130.183.amzn2023.x86_64 source/x86_64.amzn.2023
+Region          : us-east-1
+Caller identity : arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17
+
+=== 1/5 EC2 describe-instances (i-0bc74fff2cdfe0f17) ===
+-------------------------------------------------------------------------------
+|                              DescribeInstances                              |
++----------+------------------------------------------------------------------+
+|  IAM     |  arn:aws:iam::463639139419:instance-profile/LabInstanceProfile   |
+|  PublicIP|  35.171.191.160                                                  |
+|  State   |  running                                                         |
+|  Type    |  t3.medium                                                       |
+|  Zone    |  us-east-1a                                                      |
++----------+------------------------------------------------------------------+
+||                                    SG                                     ||
+|+---------------------------------------------------------------------------+|
+||  portal-web                                                               ||
+|+---------------------------------------------------------------------------+|
+
+=== 2/5 EC2 instance status checks (i-0bc74fff2cdfe0f17) ===
+-----------------------------------
+|     DescribeInstanceStatus      |
++----------+-----------+----------+
+| Instance |   State   | System   |
++----------+-----------+----------+
+|  ok      |  running  |  ok      |
++----------+-----------+----------+
+
+=== 3/5 EBS volumes attached to i-0bc74fff2cdfe0f17 ===
+---------------------------------------------------------------------
+|                          DescribeVolumes                          |
++-----------+-------------------------+----------+---------+--------+
+|  Device   |           ID            | SizeGiB  |  State  | Type   |
++-----------+-------------------------+----------+---------+--------+
+|  /dev/xvda|  vol-0daae1de79e5263a8  |  8       |  in-use |  gp3   |
+|  /dev/sdf |  vol-003dc4ec99ae8426f  |  10      |  in-use |  gp3   |
++-----------+-------------------------+----------+---------+--------+
+
+=== 4/5 EBS snapshots (tag:Project=CSE363) ===
+
+=== 5/5 S3 object listing (s3://cse363-portal-attachments-abanob-2026) ===
+2026-12-06 20:47:11  150691987 deployment/university-cloud-resource-portal.zip
+
+=== 5/5b S3 versioning status (cse363-portal-attachments-abanob-2026) ===
+{
+    "Status": "Enabled"
+}
+
+=== 5/5c S3 public access block (cse363-portal-attachments-abanob-2026) ===
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+Summary: executed_checks=7, skipped_sections=0, services_checked=3 (EC2 S3 EBS)
+aws_checks: all executed commands succeeded
+

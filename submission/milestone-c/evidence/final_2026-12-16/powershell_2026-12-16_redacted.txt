@@ -1,0 +1,950 @@
+[REDACTED COPY — see REDACTION_NOTE.md in this folder. Original: deliverables/evidence_2026-12-16/PowerShell.txt]
+
+PS C:\WINDOWS\system32> mkdir C:\test_c
+
+
+    Directory: C:\
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/16/2026  12:46 PM                test_c
+
+
+PS C:\WINDOWS\system32> cd C:\test_c
+PS C:\test_c> git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-portal-v2> portal
+At line:1 char:11
++ git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-po ...
++           ~
+The '<' operator is reserved for future use.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+
+PS C:\test_c> git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-portal-v2> portal
+At line:1 char:11
++ git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-po ...
++           ~
+The '<' operator is reserved for future use.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+
+PS C:\test_c> git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-portal-v2> portal
+At line:1 char:11
++ git clone <https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-po ...
++           ~
+The '<' operator is reserved for future use.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+
+PS C:\test_c> git clone https://github.com/<GITHUB_ACCOUNT>/university-cloud-resource-portal-v2 portal
+Cloning into 'portal'...
+remote: Enumerating objects: 127, done.
+remote: Counting objects: 100% (127/127), done.
+remote: Compressing objects: 100% (110/110), done.
+remote: Total 127 (delta 10), reused 127 (delta 10), pack-reused 0 (from 0)
+Receiving objects: 100% (127/127), 574.84 KiB | 1.93 MiB/s, done.
+Resolving deltas: 100% (10/10), done.
+PS C:\test_c> cd portal
+PS C:\test_c\portal> cd portal
+cd : Cannot find path 'C:\test_c\portal\portal' because it does not exist.
+At line:1 char:1
++ cd portal
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\test_c\portal\portal:String) [Set-Location], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
+
+PS C:\test_c\portal> dir
+
+
+    Directory: C:\test_c\portal
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/16/2026  12:50 PM                app
+d-----        12/16/2026  12:50 PM                architecture
+d-----        12/16/2026  12:50 PM                docs
+d-----        12/16/2026  12:50 PM                infrastructure
+d-----        12/16/2026  12:50 PM                migrations
+d-----        12/16/2026  12:50 PM                scripts
+d-----        12/16/2026  12:50 PM                tests
+-a----        12/16/2026  12:50 PM            699 .dockerignore
+-a----        12/16/2026  12:50 PM           1172 .env.example
+-a----        12/16/2026  12:50 PM             18 .gitattributes
+-a----        12/16/2026  12:50 PM            761 .gitignore
+-a----        12/16/2026  12:50 PM            866 compose.ec2.yaml
+-a----        12/16/2026  12:50 PM           1921 compose.yaml
+-a----        12/16/2026  12:50 PM           2036 config.py
+-a----        12/16/2026  12:50 PM           2051 Dockerfile
+-a----        12/16/2026  12:50 PM            575 Dockerfile.baseline
+-a----        12/16/2026  12:50 PM          34204 README.md
+-a----        12/16/2026  12:50 PM            250 requirements.txt
+-a----        12/16/2026  12:50 PM            246 run.py
+
+
+PS C:\test_c\portal> docker info
+Client:
+ Version:    29.9.3
+ Context:    desktop-linux
+ Debug Mode: false
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.153.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-agent.exe
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.33.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-ai.exe
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.38.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-buildx.exe
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.7.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-compose.exe
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.49.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-debug.exe
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  4.99.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-desktop.exe
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.10
+    Path:     C:\Program Files\Docker\cli-plugins\docker-dhi.exe
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.32
+    Path:     C:\Program Files\Docker\cli-plugins\docker-extension.exe
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.1
+    Path:     C:\Program Files\Docker\cli-plugins\docker-init.exe
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.44.3
+    Path:     C:\Program Files\Docker\cli-plugins\docker-mcp.exe
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.2.9
+    Path:     C:\Program Files\Docker\cli-plugins\docker-model.exe
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.7.36
+    Path:     C:\Program Files\Docker\cli-plugins\docker-offload.exe
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.3.2
+    Path:     C:\Program Files\Docker\cli-plugins\docker-pass.exe
+  sandbox: "docker sandbox" is deprecated, use Docker Sandboxes instead (Docker Inc.)
+    Version:  v0.13.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-sandbox.exe
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.28.0
+    Path:     C:\Program Files\Docker\cli-plugins\docker-scout.exe
+
+Server:
+ Containers: 15
+  Running: 5
+  Paused: 0
+  Stopped: 10
+ Images: 22
+ Server Version: 29.9.3
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: local
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: inactive
+ Runtimes: nvidia runc io.containerd.runc.v2
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.2-0-g29dd3dc2
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.18.58.1-microsoft-standard-WSL2
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 16
+ Total Memory: 7.391GiB
+ Name: docker-desktop
+ ID: 490793d0-dbd8-44e7-851b-da562120da45
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+PS C:\test_c\portal> git ls-files | Select-String -Pattern "\.env$|\.tfstate|tfvars|\.pem|\.zip"
+
+infrastructure/terraform/terraform.tfvars.example
+
+
+PS C:\test_c\portal> docker --version
+Docker version 29.9.3, build 5457199
+PS C:\test_c\portal> docker compose version
+Docker Compose version v5.7.0
+PS C:\test_c\portal> docker ps --format "table {{.Names}}\t{{.Ports}}\t{{.Status}}"
+NAMES                               PORTS                                     STATUS
+cse363-final-audit-20261215-web-1   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp   Up 16 minutes (healthy)
+cse363-final-audit-20261215-db-1    5432/tcp                                  Up 16 minutes (healthy)
+cloud-portal-web-1                  0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   Up 16 minutes (healthy)
+cloud-portal-db-1                   5432/tcp                                  Up 16 minutes (healthy)
+university-cloud-portal-app-1       0.0.0.0:80->8000/tcp, [::]:80->8000/tcp   Up 25 seconds (health: starting)
+PS C:\test_c\portal> Copy-Item .env.example .env
+PS C:\test_c\portal> Get-Content .env
+# TEMPLATE â€” copy to .env and replace every placeholder. NEVER commit .env.
+# ---------------------------------------------------------------------------
+# Flask
+SECRET_KEY=change-me-to-a-long-random-string
+FLASK_DEBUG=0
+
+# Database (Compose substitutes these into both services)
+POSTGRES_USER=portal
+POSTGRES_PASSWORD=change-me
+POSTGRES_DB=cloud_portal
+# Inside Compose POSTGRES_HOST is set to "db" by compose.yaml;
+# for local runs outside Docker use localhost.
+POSTGRES_HOST=db
+
+# Application port inside the container (served on host port 80 by Compose)
+PORT=80
+
+# Storage backend: "s3" on EC2 (instance-role credentials), "local" for
+# development only. Local mode is NOT evidence of S3 integration.
+STORAGE_BACKEND=local
+S3_BUCKET=
+S3_REGION=us-east-1
+PRESIGNED_URL_TTL_SECONDS=300
+
+# Upload limits
+MAX_UPLOAD_BYTES=5242880
+
+# EC2 only: uncomment and set before using compose.ec2.yaml
+# PGDATA_HOST_BIND=/mnt/ebs-pgdata/pgdata
+
+# Seed command credentials (synthetic test accounts only; set temporarily
+# when running `flask portal seed`, then unset)
+SEED_ADMIN_EMAIL=admin@example.edu
+SEED_ADMIN_PASSWORD=
+SEED_STUDENT_PASSWORD=
+PS C:\test_c\portal> Get-Content .env | Select-Object -First 15
+# TEMPLATE â€” copy to .env and replace every placeholder. NEVER commit .env.
+# ---------------------------------------------------------------------------
+# Flask
+SECRET_KEY=change-me-to-a-long-random-string
+FLASK_DEBUG=0
+
+# Database (Compose substitutes these into both services)
+POSTGRES_USER=portal
+POSTGRES_PASSWORD=change-me
+POSTGRES_DB=cloud_portal
+# Inside Compose POSTGRES_HOST is set to "db" by compose.yaml;
+# for local runs outside Docker use localhost.
+POSTGRES_HOST=db
+
+# Application port inside the container (served on host port 80 by Compose)
+PS C:\test_c\portal> -join ((48..57)+(65..90)+(97..122) | Get-Random -Count 40 | ForEach-Object {[char]$_})
+<SECRET_KEY>
+PS C:\test_c\portal> $c = Get-Content .env -Encoding UTF8
+PS C:\test_c\portal> $c = $c -replace '^SECRET_KEY=.*','SECRET_KEY=<SECRET_KEY>'
+PS C:\test_c\portal> $c = $c -replace '^POSTGRES_PASSWORD=.*','POSTGRES_PASSWORD=<DB_PASSWORD>'
+PS C:\test_c\portal> $c = $c -replace '^SEED_ADMIN_PASSWORD=.*','SEED_ADMIN_PASSWORD=<SEED_ADMIN_PASSWORD>'
+PS C:\test_c\portal> $c = $c -replace '^SEED_STUDENT_PASSWORD=.*','SEED_STUDENT_PASSWORD=<SEED_STUDENT_PASSWORD>'
+PS C:\test_c\portal> $c += ''
+PS C:\test_c\portal> $c += 'WEB_PORT=8082'
+PS C:\test_c\portal> $c | Set-Content .env -Encoding ascii
+PS C:\test_c\portal> Select-String -Path .env -Pattern "^(SECRET_KEY|POSTGRES_PASSWORD|SEED_|WEB_PORT|STORAGE_BACKEND)" | ForEach-Object { ($_.Line -split '=')[0] + " = (set)" }
+SECRET_KEY = (set)
+POSTGRES_PASSWORD = (set)
+STORAGE_BACKEND = (set)
+SEED_ADMIN_EMAIL = (set)
+SEED_ADMIN_PASSWORD = (set)
+SEED_STUDENT_PASSWORD = (set)
+WEB_PORT = (set)
+PS C:\test_c\portal> docker compose config --quiet
+PS C:\test_c\portal> echo "exit code: $LASTEXITCODE"
+exit code: 0
+PS C:\test_c\portal> git status --short
+PS C:\test_c\portal>
+PS C:\test_c\portal> docker compose up -d --build
+[+] Building 5.7s (18/18) FINISHED
+ => [internal] load local bake definitions                                                                         0.0s
+ => => reading from stdin 494B                                                                                     0.0s
+ => [internal] load build definition from Dockerfile                                                               0.1s
+ => => transferring dockerfile: 2.09kB                                                                             0.0s
+ => resolve image config for docker-image://docker.io/docker/dockerfile:1                                          2.0s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdff  0.1s
+ => => resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19  0.1s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                1.2s
+ => [internal] load .dockerignore                                                                                  0.1s
+ => => transferring context: 741B                                                                                  0.0s
+ => [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78  0.1s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba  0.1s
+ => [internal] load build context                                                                                  0.2s
+ => => transferring context: 680.06kB                                                                              0.1s
+ => CACHED [stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl  && rm -rf /var/l  0.0s
+ => CACHED [stage-1 3/6] RUN groupadd --gid 10001 portal  && useradd --uid 10001 --gid portal --create-home --she  0.0s
+ => CACHED [stage-1 4/6] WORKDIR /app                                                                              0.0s
+ => CACHED [builder 2/4] WORKDIR /build                                                                            0.0s
+ => CACHED [builder 3/4] COPY requirements.txt .                                                                   0.0s
+ => CACHED [builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin/pip install --no-cache-dir --upgrade pip   0.0s
+ => CACHED [stage-1 5/6] COPY --from=builder /opt/venv /opt/venv                                                   0.0s
+ => [stage-1 6/6] COPY --chown=portal:portal . .                                                                   0.2s
+ => exporting to image                                                                                             0.6s
+ => => exporting layers                                                                                            0.2s
+ => => exporting manifest sha256:796ce6dd6114dfa16c2a0b50ba752d83abfb09f7bcf63051a6fe9eba54dc998a                  0.0s
+ => => exporting config sha256:b0dbea617fa7612758112400eb87efd672a26604c5e5a5680ceb036a74e09c15                    0.0s
+ => => exporting attestation manifest sha256:5a3995ed61e514f2b9527211ca2b0d880b863139a05fd8f4c10dd0b386b1d611      0.1s
+ => => exporting manifest list sha256:9df2b274495ae159962f3235a94ddf8cd8ed18f2a3def469c87193f456e25fc8             0.0s
+ => => naming to docker.io/library/cloud-portal-web:latest                                                         0.0s
+ => => unpacking to docker.io/library/cloud-portal-web:latest                                                      0.1s
+ => resolving provenance for metadata file                                                                         0.0s
+[+] up 3/3
+ ✔ Image cloud-portal-web:latest Built                                                                              6.0s
+ ✔ Container cloud-portal-db-1   Healthy                                                                           10.8s
+ ✔ Container cloud-portal-web-1  Started                                                                           10.4s
+PS C:\test_c\portal> docker compose ps
+NAME                 IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+cloud-portal-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        18 seconds ago   Up 13 seconds (healthy)           5432/tcp
+cloud-portal-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       18 seconds ago   Up 7 seconds (health: starting)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose logs --tail 15 web
+web-1  | [2026-12-16 10:59:50 +0000] [8] [INFO] Starting gunicorn 22.0.0
+web-1  | [2026-12-16 10:59:50 +0000] [8] [INFO] Listening at: http://0.0.0.0:80 (8)
+web-1  | [2026-12-16 10:59:50 +0000] [8] [INFO] Using worker: sync
+web-1  | [2026-12-16 10:59:50 +0000] [9] [INFO] Booting worker with pid: 9
+web-1  | [2026-12-16 10:59:50 +0000] [10] [INFO] Booting worker with pid: 10
+PS C:\test_c\portal> docker compose ls
+NAME                          STATUS              CONFIG FILES
+cloud-portal                  running(2)          C:\test_c\portal\compose.yaml
+cse363-final-audit-20261215   running(2)          C:\Users\PC\AppData\Local\Temp\cse363-final-audit-20261215\compose.yaml
+university-cloud-portal       running(1)          C:\Users\PC\.config\freebuff-desktop\local-projects\7d3373e1-8e20-4ed7-9883-bb7702338111\compose.yaml
+PS C:\test_c\portal> docker volume ls
+DRIVER    VOLUME NAME
+local     1a926f07b6ca4f8cea645cc57d582ebb10b889b0e21e8caa83239781c045825d
+local     2f93476238ee7062fcb24eefebe3c61f42f907bc94efaa2a0186b01e9ad99978
+local     08fc73a8ca9f1bb146b9a8e7b782b89e9e2137bd9523d1879617e985d07ff5ec
+local     26d06dc4d22c99a16429a34dff55267c5e527e8bbef4bdc3c00dee12042b3ed4
+local     63a61b4b0e2e4fb44f6ac8334420ec9853a454f1c7e3f30c0e780fdb528b2b22
+local     78f352f38a076a5768094d7dc702eb1b18520e5413cf93bcd0b8b81fda98c062
+local     534fe062e2c652b9f71cdc8f2921e735ed6c637e0e6577692b9e3753c8e3fe5a
+local     913c03ead20f265f271182c2be737341cf2c208c4ec036d063896611439e5c12
+local     2459bc367154f202e2b21fcf087f27c1b740605b5198d41c348b50e397fa7bd6
+local     3123d149a460b29f762a803f176e43f28ad9e903bfba8549e88839b9d65440b1
+local     3655c59a8648a81020fc4092d83dbd797888022d96b6b3210a6d728099138cf7
+local     16559c4eac058432a225c2538f6c6091d783a2b612365c8fcbb5f297ba631c35
+local     23775df9269593524cfd47f5bb6c4b2f6ec7dff922d82082c01029bedcf0e3c6
+local     1796782d14f3ec235a4bed9cb6e0672499a279078aaaeb34706770713e810d41
+local     3950276c490d396ddee3d8f9cc7bc5666f8042b7baa5bbf55bc835c1e67bba43
+local     16821649381cb82a8c73b4840195da44cf214811b7d7c0c1d89f85eedf996291
+local     a7d0d7f59fae3d5fc93ea38510bd0812004f7d885f9274a7e5d35df799979e24
+local     c3b9cb523254edcc18fb4bc3870c4e108976cb65ef434b4c43afe57c3bb6927b
+local     cloud-portal_portal-db-data
+local     cse363-final-audit-20261215_portal-db-data
+local     db47cc332cb66b75fa94668447f55eb483f2d30a411df6027436ca3f0cff5bb0
+local     f88f2237a67c6d7305f9af0a2fded0a4fc356a6a97822de1dd234a379da6bd3a
+local     facc55f629b063552a1bf7a85906ad973e74976a69be37e340aefe0f97fe0e1f
+local     university-cloud-portal_portal-db-data
+PS C:\test_c\portal> docker compose down
+[+] down 3/3
+ ✔ Container cloud-portal-web-1    Removed                                                                          3.5s
+ ✔ Container cloud-portal-db-1     Removed                                                                          0.4s
+ ✔ Network cloud-portal_portal-net Removed                                                                          0.3s
+PS C:\test_c\portal> $env:COMPOSE_PROJECT_NAME = "cse363-localtest"
+PS C:\test_c\portal> docker compose up -d --build
+[+] Building 3.0s (18/18) FINISHED
+ => [internal] load local bake definitions                                                                         0.0s
+ => => reading from stdin 498B                                                                                     0.0s
+ => [internal] load build definition from Dockerfile                                                               0.0s
+ => => transferring dockerfile: 2.09kB                                                                             0.0s
+ => resolve image config for docker-image://docker.io/docker/dockerfile:1                                          0.9s
+ => CACHED docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdff  0.0s
+ => => resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19  0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                0.7s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 741B                                                                                  0.0s
+ => [internal] load build context                                                                                  0.0s
+ => => transferring context: 3.38kB                                                                                0.0s
+ => [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee78  0.1s
+ => => resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba  0.1s
+ => CACHED [stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl  && rm -rf /var/l  0.0s
+ => CACHED [stage-1 3/6] RUN groupadd --gid 10001 portal  && useradd --uid 10001 --gid portal --create-home --she  0.0s
+ => CACHED [stage-1 4/6] WORKDIR /app                                                                              0.0s
+ => CACHED [builder 2/4] WORKDIR /build                                                                            0.0s
+ => CACHED [builder 3/4] COPY requirements.txt .                                                                   0.0s
+ => CACHED [builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin/pip install --no-cache-dir --upgrade pip   0.0s
+ => CACHED [stage-1 5/6] COPY --from=builder /opt/venv /opt/venv                                                   0.0s
+ => CACHED [stage-1 6/6] COPY --chown=portal:portal . .                                                            0.0s
+ => exporting to image                                                                                             0.3s
+ => => exporting layers                                                                                            0.0s
+ => => exporting manifest sha256:f7de591ccb56dfa6b3c122261f858547a4cc56a76211fe5ca5f2c4071f69af4e                  0.0s
+ => => exporting config sha256:f757451246b2040185233630a341bad246564bbc52c8ba0cf57da079b805cf80                    0.1s
+ => => exporting attestation manifest sha256:29fc3028db20ca87a78e655675b47014cde456ff183b1f32ff7348ad4e985d2d      0.1s
+ => => exporting manifest list sha256:245cb249a1f0434eb326dd9f7fb8e8ff784bc9a563ba4f9a9afd2d070c3a5fb9             0.0s
+ => => naming to docker.io/library/cloud-portal-web:latest                                                         0.0s
+ => => unpacking to docker.io/library/cloud-portal-web:latest                                                      0.0s
+ => resolving provenance for metadata file                                                                         0.0s
+[+] up 5/5
+ ✔ Image cloud-portal-web:latest          Built                                                                     3.2s
+ ✔ Network cse363-localtest_portal-net    Created                                                                   0.1s
+ ✔ Volume cse363-localtest_portal-db-data Created                                                                   0.0s
+ ✔ Container cse363-localtest-db-1        Healthy                                                                   6.0s
+ ✔ Container cse363-localtest-web-1       Started                                                                   6.1s
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)   5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       2 minutes ago   Up 2 minutes (healthy)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose exec -T -e FLASK_APP=run.py web flask db upgrade
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 2b0258b11c6b, initial schema
+INFO  [alembic.runtime.migration] Running upgrade 2b0258b11c6b -> 9c4d1e7a3b2f, add user is_active and must_change_password flags
+PS C:\test_c\portal> docker compose exec -T -e FLASK_APP=run.py web flask portal seed
+Seeded: admin admin@example.edu, student alice@student.example, student bob@student.example, student carla@student.example, server lab-cpu-01, server lab-cpu-02, server lab-gpu-01, server lab-mem-01, server lab-legacy-01, server lab-arm-01
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select count(*) as servers from servers;" -c "select email, role from users;"
+ servers
+---------
+       6
+(1 row)
+
+         email         |  role
+-----------------------+---------
+ admin@example.edu     | admin
+ alice@student.example | student
+ bob@student.example   | student
+ carla@student.example | student
+(4 rows)
+
+PS C:\test_c\portal> curl.exe -s http://localhost:8082/healthz
+{"status":"ok"}
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        27 minutes ago   Up 27 minutes (healthy)   5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       27 minutes ago   Up 27 minutes (healthy)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose logs --tail 30 web
+web-1  | [2026-12-16 11:03:54 +0000] [7] [INFO] Starting gunicorn 22.0.0
+web-1  | [2026-12-16 11:03:54 +0000] [7] [INFO] Listening at: http://0.0.0.0:80 (7)
+web-1  | [2026-12-16 11:03:54 +0000] [7] [INFO] Using worker: sync
+web-1  | [2026-12-16 11:03:54 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | [2026-12-16 11:03:54 +0000] [9] [INFO] Booting worker with pid: 9
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        28 minutes ago   Up 28 minutes (healthy)   5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       28 minutes ago   Up 28 minutes (healthy)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from bookings order by id;"
+ERROR:  relation "bookings" does not exist
+LINE 1: select id, status from bookings order by id;
+                               ^
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\test_c\portal> docker compose down
+[+] down 3/3
+ ✔ Container cse363-localtest-web-1    Removed                                                                      3.5s
+ ✔ Container cse363-localtest-db-1     Removed                                                                      0.4s
+ ✔ Network cse363-localtest_portal-net Removed                                                                      0.3s
+PS C:\test_c\portal> docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+PS C:\test_c\portal> docker compose up -d
+[+] up 3/3
+ ✔ Network cse363-localtest_portal-net Created                                                                      0.1s
+ ✔ Container cse363-localtest-db-1     Healthy                                                                      6.1s
+ ✔ Container cse363-localtest-web-1    Started                                                                      6.2s
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                                     PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        7 seconds ago   Up 6 seconds (healthy)                     5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       7 seconds ago   Up Less than a second (health: starting)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from bookings order by id;"
+ERROR:  relation "bookings" does not exist
+LINE 1: select id, status from bookings order by id;
+                               ^
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\test_c\portal> docker kill cse363-localtest-web-1
+cse363-localtest-web-1
+PS C:\test_c\portal> Start-Sleep -Seconds 15
+PS C:\test_c\portal> docker compose ps
+NAME                    IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cse363-localtest-db-1   postgres:16-alpine   "docker-entrypoint.s…"   db        34 seconds ago   Up 33 seconds (healthy)   5432/tcp
+PS C:\test_c\portal> curl.exe -s http://localhost:8082/healthz
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal> docker compose up -d
+[+] up 2/2
+ ✔ Container cse363-localtest-db-1  Healthy                                                                         0.0s
+ ✔ Container cse363-localtest-web-1 Started                                                                         1.3s
+PS C:\test_c\portal> Start-Sleep -Seconds 20
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                    PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        3 minutes ago   Up 3 minutes (healthy)    5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       3 minutes ago   Up 21 seconds (healthy)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"ok"}
+ HTTP:200
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from booking_requests order by id;"
+ id |  status
+----+----------
+  1 | approved
+  2 | rejected
+  3 | approved
+(3 rows)
+
+PS C:\test_c\portal> docker compose down
+[+] down 3/3
+ ✔ Container cse363-localtest-web-1    Removed                                                                      3.4s
+ ✔ Container cse363-localtest-db-1     Removed                                                                      0.4s
+ ✔ Network cse363-localtest_portal-net Removed                                                                      0.3s
+PS C:\test_c\portal> docker compose up -d
+[+] up 3/3
+ ✔ Network cse363-localtest_portal-net Created                                                                      0.1s
+ ✔ Container cse363-localtest-db-1     Healthy                                                                      6.0s
+ ✔ Container cse363-localtest-web-1    Started                                                                      6.2s
+PS C:\test_c\portal> Start-Sleep -Seconds 20
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from booking_requests order by id;"
+ id |  status
+----+----------
+  1 | approved
+  2 | rejected
+  3 | approved
+(3 rows)
+
+PS C:\test_c\portal> docker compose stop db
+[+] stop 1/1
+ ✔ Container cse363-localtest-db-1 Stopped                                                                          0.3s
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"database unavailable"}
+ HTTP:503
+PS C:\test_c\portal> docker compose start db
+[+] start 1/1
+ ✔ Container cse363-localtest-db-1 Started                                                                          0.2s
+PS C:\test_c\portal> Start-Sleep -Seconds 15
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"ok"}
+ HTTP:200
+PS C:\test_c\portal> docker network create testnet
+4f90d6e910875caa62f3cff343bfe408a30d5c8bb95bd3ebd657af24f2f78b31
+PS C:\test_c\portal> docker run -d --name pgtest --network testnet -e POSTGRES_USER=portal -e POSTGRES_PASSWORD=<TEST_DB_PASSWORD> -e POSTGRES_DB=cloud_portal_test postgres:16-alpine
+33a0832048a28e32a5c5923b11649170eafb14064e238cc11b62430d0f40c1ae
+PS C:\test_c\portal> Start-Sleep -Seconds 10
+PS C:\test_c\portal> docker run --rm --network testnet -v "${PWD}:/src" -w /src -e TEST_DATABASE_URL="postgresql+psycopg2://portal:<TEST_DB_PASSWORD>@pgtest:5432/cloud_portal_test" python:3.12-slim sh -c "pip install -q -r requirements.txt && python -m pytest -q -p no:cacheprovider"
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed in 69.97s (0:01:09)
+PS C:\test_c\portal>
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from bookings order by id;"
+ERROR:  relation "bookings" does not exist
+LINE 1: select id, status from bookings order by id;
+                               ^
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\test_c\portal> docker compose down
+[+] down 3/3
+ ✔ Container cse363-localtest-web-1    Removed                                                                      3.6s
+ ✔ Container cse363-localtest-db-1     Removed                                                                      0.4s
+ ✔ Network cse363-localtest_portal-net Removed                                                                      0.3s
+PS C:\test_c\portal> docker compose ps
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+PS C:\test_c\portal> docker compose up -d
+[+] up 3/3
+ ✔ Network cse363-localtest_portal-net Created                                                                      0.1s
+ ✔ Container cse363-localtest-db-1     Healthy                                                                      6.1s
+ ✔ Container cse363-localtest-web-1    Started                                                                      6.2s
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED         STATUS                                     PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        7 seconds ago   Up 6 seconds (healthy)                     5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       7 seconds ago   Up Less than a second (health: starting)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from bookings order by id;"
+
+
+ERROR:  relation "bookings" does not exist
+LINE 1: select id, status from bookings order by id;
+                               ^
+
+What's next:
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS C:\test_c\portal>
+PS C:\test_c\portal> docker compose up -d
+[+] up 2/2
+ ✔ Container cse363-localtest-db-1  Healthy                                                                         0.0s
+ ✔ Container cse363-localtest-web-1 Running                                                                         0.0s
+PS C:\test_c\portal> Start-Sleep -Seconds 20
+PS C:\test_c\portal> docker compose ps
+NAME                     IMAGE                     COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cse363-localtest-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        58 seconds ago   Up 58 seconds (healthy)   5432/tcp
+cse363-localtest-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       58 seconds ago   Up 52 seconds (healthy)   0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"ok"}
+ HTTP:200
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from booking_requests order by id;"
+ id |  status
+----+----------
+  1 | approved
+  2 | rejected
+  3 | approved
+(3 rows)
+
+PS C:\test_c\portal> docker compose down
+[+] down 3/3
+ ✔ Container cse363-localtest-web-1    Removed                                                                      3.5s
+ ✔ Container cse363-localtest-db-1     Removed                                                                      0.4s
+ ✔ Network cse363-localtest_portal-net Removed                                                                      0.2s
+PS C:\test_c\portal> docker compose up -d
+[+] up 3/3
+ ✔ Network cse363-localtest_portal-net Created                                                                      0.1s
+ ✔ Container cse363-localtest-db-1     Healthy                                                                      6.0s
+ ✔ Container cse363-localtest-web-1    Started                                                                      6.2s
+PS C:\test_c\portal> Start-Sleep -Seconds 20
+PS C:\test_c\portal> docker compose exec -T db psql -U portal -d cloud_portal -c "select id, status from booking_requests order by id;"
+ id |  status
+----+----------
+  1 | approved
+  2 | rejected
+  3 | approved
+(3 rows)
+
+PS C:\test_c\portal> docker compose stop db
+[+] stop 1/1
+ ✔ Container cse363-localtest-db-1 Stopped                                                                          0.3s
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"database unavailable"}
+ HTTP:503
+PS C:\test_c\portal> docker compose start db
+[+] start 1/1
+ ✔ Container cse363-localtest-db-1 Started                                                                          0.3s
+PS C:\test_c\portal> Start-Sleep -Seconds 15
+PS C:\test_c\portal> curl.exe -s -w " HTTP:%{http_code}" http://localhost:8082/healthz
+{"status":"ok"}
+ HTTP:200
+PS C:\test_c\portal> docker rm -f pgtest
+pgtest
+PS C:\test_c\portal> docker network rm testnet
+testnet
+PS C:\test_c\portal> echo $env:COMPOSE_PROJECT_NAME
+cse363-localtest
+PS C:\test_c\portal> docker compose down -v
+[+] down 4/4
+ ✔ Container cse363-localtest-web-1       Removed                                                                   3.4s
+ ✔ Container cse363-localtest-db-1        Removed                                                                   0.4s
+ ✔ Volume cse363-localtest_portal-db-data Removed                                                                   0.1s
+ ✔ Network cse363-localtest_portal-net    Removed                                                                   0.3s
+PS C:\test_c\portal> Remove-Item Env:COMPOSE_PROJECT_NAME
+PS C:\test_c\portal> aws --version
+aws-cli/2.43.3 Python/3.14.10 Windows/11 script-exe/AMD64
+PS C:\test_c\portal> notepad $env:USERPROFILE\.aws\credentials
+PS C:\test_c\portal> aws configure set region us-east-1
+PS C:\test_c\portal> aws sts get-caller-identity
+{
+    "UserId": "AROAWX4YL2RNQ5TA7G5TJ:<LAB_USER>=<PERSON_NAME>",
+    "Account": "<AWS_ACCOUNT_ID>",
+    "Arn": "arn:aws:sts::<AWS_ACCOUNT_ID>:assumed-role/voclabs/<LAB_USER>=<PERSON_NAME>"
+}
+
+PS C:\test_c\portal> aws ec2 describe-instances --region us-east-1 --query "Reservations[].Instances[].[InstanceId,State.Name,InstanceType,PublicIpAddress,Tags[?Key=='Name']|[0].Value]" --output table
+------------------------------------------------------------------------------------
+|                                 DescribeInstances                                |                                    +----------------------+----------+------------+-----------------+-----------------+                                    |  i-0bc74fff2cdfe0f17 |  running |  t3.medium |  18.209.106.111 |  cse363-portal  |                                    +----------------------+----------+------------+-----------------+-----------------+                                                                                                                                                            PS C:\test_c\portal> aws s3 ls                                                                                          2026-12-06 21:42:42 <S3_BUCKET_NAME>                                                               PS C:\test_c\portal> aws ec2 describe-instances --instance-ids i-0bc74fff2cdfe0f17 --query "Reservations[].Instances[].[InstanceType,Placement.AvailabilityZone,MetadataOptions.HttpTokens,State.Name,PublicIpAddress]" --output table          ----------------------------------------------------------------------                                                  |                          DescribeInstances                         |                                                  +-----------+-------------+-----------+----------+-------------------+                                                  |  t3.medium|  us-east-1a |  required |  running |  18.209.106.111   |                                                  +-----------+-------------+-----------+----------+-------------------+
+
+PS C:\test_c\portal> $sg = aws ec2 describe-instances --instance-ids i-0bc74fff2cdfe0f17 --query "Reservations[].Instances[].SecurityGroups[0].GroupId" --output text
+PS C:\test_c\portal> aws ec2 describe-security-groups --group-ids $sg --query "SecurityGroups[].IpPermissions[].[IpProtocol,FromPort,ToPort,IpRanges[0].CidrIp]" --output table
+----------------------------------
+|     DescribeSecurityGroups     |
++-----+-----+-----+--------------+
+|  tcp|  80 |  80 |  0.0.0.0/0   |
++-----+-----+-----+--------------+
+
+PS C:\test_c\portal>
+PS C:\test_c\portal> Test-NetConnection 18.209.106.111 -Port 80 -InformationLevel Quiet
+True
+PS C:\test_c\portal> Test-NetConnection 18.209.106.111 -Port 22 -InformationLevel Quiet
+WARNING: TCP connect to (18.209.106.111 : 22) failed
+False
+PS C:\test_c\portal> Test-NetConnection 18.209.106.111 -Port 5432 -InformationLevel Quiet
+WARNING: TCP connect to (18.209.106.111 : 5432) failed
+False
+PS C:\test_c\portal> aws ec2 describe-volumes --filters "Name=attachment.instance-id,Values=i-0bc74fff2cdfe0f17" --query "Volumes[].[VolumeId,Size,VolumeType,Encrypted,Attachments[0].Device,Attachments[0].DeleteOnTermination]" --output table
+----------------------------------------------------------------------
+|                           DescribeVolumes                          |
++------------------------+-----+------+-------+------------+---------+
+|  vol-0daae1de79e5263a8 |  8  |  gp3 |  True |  /dev/xvda |  True   |
+|  vol-003dc4ec99ae8426f |  10 |  gp3 |  True |  /dev/sdf  |  False  |
++------------------------+-----+------+-------+------------+---------+
+
+PS C:\test_c\portal> $b = "<S3_BUCKET_NAME>"
+PS C:\test_c\portal> aws s3api get-public-access-block --bucket $b
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+PS C:\test_c\portal> aws s3api get-bucket-versioning --bucket $b
+{
+    "Status": "Enabled"
+}
+
+PS C:\test_c\portal> aws s3api get-bucket-encryption --bucket $b --query "ServerSideEncryptionConfiguration.Rules[].ApplyServerSideEncryptionByDefault.SSEAlgorithm" --output text
+AES256
+
+PS C:\test_c\portal> curl.exe -s -o NUL -w "HTTP:%{http_code}" https://<S3_BUCKET_NAME>.s3.amazonaws.com/
+HTTP:403
+PS C:\test_c\portal> aws ec2 describe-snapshots --owner-ids self --query "Snapshots[].[SnapshotId,State,VolumeSize,StartTime]" --output table
+-----------------------------------------------------------------------------------
+|                                DescribeSnapshots                                |
++-------------------------+------------+-----+------------------------------------+
+|  snap-0dc4ff5953475a71d |  completed |  10 |  2026-12-12T20:36:13.223000+00:00  |
+|  snap-0a90528735b7dc78b |  completed |  10 |  2026-12-07T22:51:27.013000+00:00  |
++-------------------------+------------+-----+------------------------------------+
+
+PS C:\test_c\portal> aws ec2 describe-route-tables --filters "Name=tag:Name,Values=cse363-portal-*" --query "RouteTables[].[Tags[?Key=='Name']|[0].Value,Routes[].GatewayId]" --output json
+[
+    [
+        "cse363-portal-public-rt",
+        [
+            "local",
+            "igw-0a1e2d18ee146a25a"
+        ]
+    ],
+    [
+        "cse363-portal-private-rt",
+        [
+            "local"
+        ]
+    ]
+]
+
+PS C:\test_c\portal> sudo docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+Sudo is disabled on this machine. To enable it, go to the Developer Settings page in the Settings app
+PS C:\test_c\portal> findmnt /mnt/ebs-pgdata
+findmnt : The term 'findmnt' is not recognized as the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ findmnt /mnt/ebs-pgdata
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (findmnt:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> df -h /mnt/ebs-pgdata
+df : The term 'df' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ df -h /mnt/ebs-pgdata
++ ~~
+    + CategoryInfo          : ObjectNotFound: (df:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> lsblk
+lsblk : The term 'lsblk' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ lsblk
++ ~~~~~
+    + CategoryInfo          : ObjectNotFound: (lsblk:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> sudo ls /mnt/ebs-pgdata/pgdata | head
+head : The term 'head' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:34
++ sudo ls /mnt/ebs-pgdata/pgdata | head
++                                  ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> grep ebs /etc/fstab
+grep : The term 'grep' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ grep ebs /etc/fstab
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (grep:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> curl -s localhost/healthz
+
+cmdlet Invoke-WebRequest at command pipeline position 1
+Supply values for the following parameters:
+Uri:
+curl : Invalid URI: The hostname could not be parsed.
+At line:1 char:1
++ curl -s localhost/healthz
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-WebRequest], UriFormatException
+    + FullyQualifiedErrorId : System.UriFormatException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+
+PS C:\test_c\portal> sudo docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+Sudo is disabled on this machine. To enable it, go to the Developer Settings page in the Settings app
+PS C:\test_c\portal> findmnt /mnt/ebs-pgdata
+findmnt : The term 'findmnt' is not recognized as the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ findmnt /mnt/ebs-pgdata
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (findmnt:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> df -h /mnt/ebs-pgdata
+df : The term 'df' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ df -h /mnt/ebs-pgdata
++ ~~
+    + CategoryInfo          : ObjectNotFound: (df:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> lsblk
+lsblk : The term 'lsblk' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ lsblk
++ ~~~~~
+    + CategoryInfo          : ObjectNotFound: (lsblk:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> sudo ls /mnt/ebs-pgdata/pgdata | head
+head : The term 'head' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:34
++ sudo ls /mnt/ebs-pgdata/pgdata | head
++                                  ~~~~
+    + CategoryInfo          : ObjectNotFound: (head:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> grep ebs /etc/fstab
+grep : The term 'grep' is not recognized as the name of a cmdlet, function, script file, or operable program. Check
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ grep ebs /etc/fstab
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (grep:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\test_c\portal> aws ec2 describe-instances --instance-ids i-0bc74fff2cdfe0f17 --query "Reservations[].Instances[].LaunchTime" --output text
+2026-12-16T11:00:33+00:00
+
+PS C:\test_c\portal> cd /c/test_c/portal
+cd : Cannot find path 'C:\c\test_c\portal' because it does not exist.
+At line:1 char:1
++ cd /c/test_c/portal
++ ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\c\test_c\portal:String) [Set-Location], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCommand
+
+PS C:\test_c\portal> sudo docker exec -it cloud-portal-web-1 sh -c "FLASK_APP=run.py flask portal create-admin"
+Sudo is disabled on this machine. To enable it, go to the Developer Settings page in the Settings app
+PS C:\test_c\portal> aws s3 ls s3://<S3_BUCKET_NAME> --recursive
+2026-12-06 22:47:11  150691987 deployment/university-cloud-resource-portal.zip
+PS C:\test_c\portal> aws s3 ls s3://<S3_BUCKET_NAME> --recursive
+2026-12-06 22:47:11  150691987 deployment/university-cloud-resource-portal.zip
+PS C:\test_c\portal> aws s3 ls s3://<S3_BUCKET_NAME> --recursive
+2026-12-16 14:33:46     228849 attachments/df6c975cfc064bc29610b42afd87427e.pdf
+2026-12-06 22:47:11  150691987 deployment/university-cloud-resource-portal.zip
+PS C:\test_c\portal> Select-String -Path scripts\*.sh -Pattern "owner-self"
+PS C:\test_c\portal>
+PS C:\test_c\portal> Select-String -Path scripts\*.sh -Pattern "owner-self"
+PS C:\test_c\portal> aws ec2 describe-subnets --filters "Name=tag:Name,Values=cse363-portal-*" --query "Subnets[].[CidrBlock,AvailabilityZone,Tags[?Key=='Name']|[0].Value]" --output table
+--------------------------------------------------------
+|                    DescribeSubnets                   |
++-------------+--------------+-------------------------+
+|  10.0.2.0/24|  us-east-1a  |  cse363-portal-private  |
+|  10.0.1.0/24|  us-east-1a  |  cse363-portal-public   |
++-------------+--------------+-------------------------+
+
+PS C:\test_c\portal> aws ec2 describe-instances --instance-ids i-0bc74fff2cdfe0f17 --query "Reservations[].Instances[].IamInstanceProfile.Arn" --output text
+arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/LabInstanceProfile
+
+PS C:\test_c\portal> aws cloudwatch describe-alarms --query "MetricAlarms[].[AlarmName,StateValue]" --output table
+PS C:\test_c\portal>
+PS C:\test_c\portal> aws cloudwatch describe-alarms --query "MetricAlarms[].[AlarmName,StateValue]" --output table
+PS C:\test_c\portal> $s=(Get-Date).ToUniversalTime().AddHours(-3).ToString("yyyy-MM-ddTHH:mm:ssZ")
+PS C:\test_c\portal> $e=(Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+PS C:\test_c\portal> aws cloudwatch get-metric-statistics --namespace AWS/EC2 --metric-name CPUUtilization --dimensions Name=InstanceId,Value=i-0bc74fff2cdfe0f17 --start-time $s --end-time $e --period 300 --statistics Average --output table
+------------------------------------------------------------------
+|                       GetMetricStatistics                      |
++--------------------+-------------------------------------------+
+|  Label             |  CPUUtilization                           |
++--------------------+-------------------------------------------+
+||                          Datapoints                          ||
+|+---------------------+-----------------------------+----------+|
+||       Average       |          Timestamp          |  Unit    ||
+|+---------------------+-----------------------------+----------+|
+||  1.0351931494217737 |  2026-12-16T13:10:00+02:00  |  Percent ||
+||  1.0252064617079324 |  2026-12-16T13:45:00+02:00  |  Percent ||
+||  1.4918693552192699 |  2026-12-16T14:20:00+02:00  |  Percent ||
+||  1.0021147324307071 |  2026-12-16T13:20:00+02:00  |  Percent ||
+||  1.0366481237500422 |  2026-12-16T13:55:00+02:00  |  Percent ||
+||  1.3086816520870737 |  2026-12-16T14:30:00+02:00  |  Percent ||
+||  1.155996454389448  |  2026-12-16T14:45:00+02:00  |  Percent ||
+||  1.3158674420026515 |  2026-12-16T13:25:00+02:00  |  Percent ||
+||  0.8107098555608885 |  2026-12-16T13:00:00+02:00  |  Percent ||
+||  1.0356200350363571 |  2026-12-16T13:35:00+02:00  |  Percent ||
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+m|
+|+---------------------+-----------------------------+----------+|
+
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal>
+PS C:\test_c\portal> aws sts get-caller-identity
+{
+    "UserId": "AROAWX4YL2RNQ5TA7G5TJ:<LAB_USER>=<PERSON_NAME>",
+    "Account": "<AWS_ACCOUNT_ID>",
+    "Arn": "arn:aws:sts::<AWS_ACCOUNT_ID>:assumed-role/voclabs/<LAB_USER>=<PERSON_NAME>"
+}
+
+PS C:\test_c\portal> aws iam list-users
+{
+    "Users": []
+}
+
+PS C:\test_c\portal>
+PS C:\test_c\portal>

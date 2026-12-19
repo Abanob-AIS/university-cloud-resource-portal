@@ -1,0 +1,29 @@
+=== T3: persistence across container recreation (2026-12-03 18:35 UTC) ===
+--- sentinel record before ---
+INSERT 0 1
+--- stop containers, DELETE db container (volume survives), recreate ---
+ Container cloud-portal-web-1 Stopping 
+ Container cloud-portal-web-1 Stopped 
+ Container cloud-portal-db-1 Stopping 
+ Container cloud-portal-db-1 Stopped 
+Going to remove cloud-portal-web-1, cloud-portal-db-1
+ Container cloud-portal-db-1 Removing 
+ Container cloud-portal-web-1 Removing 
+ Container cloud-portal-db-1 Removed 
+ Container cloud-portal-web-1 Removed 
+ Container cloud-portal-web-1 Starting 
+ Container cloud-portal-web-1 Started 
+--- after recreation ---
+         name         |  status   
+----------------------+-----------
+ persistence-sentinel | available
+(1 row)
+
+  1 | approved
+
+{"status":"ok"}
+
+--- volume ---
+local     cloud-portal_portal-db-data
+local     university-cloud-portal_portal-db-data
+name=cloud-portal_portal-db-data mountpoint=/var/lib/docker/volumes/cloud-portal_portal-db-data/_data

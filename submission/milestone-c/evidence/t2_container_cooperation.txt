@@ -1,0 +1,26 @@
+=== T2: container cooperation (2026-12-03 18:35 UTC) ===
+--- docker compose ps ---
+NAME                 IMAGE                     COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+cloud-portal-db-1    postgres:16-alpine        "docker-entrypoint.s…"   db        3 minutes ago        Up 3 minutes (healthy)        5432/tcp
+cloud-portal-web-1   cloud-portal-web:latest   "sh -c 'gunicorn --b…"   web       About a minute ago   Up About a minute (healthy)   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+--- web logs (gunicorn) ---
+web-1  | [2026-12-03 18:34:18 +0000] [7] [INFO] Starting gunicorn 22.0.0
+web-1  | [2026-12-03 18:34:18 +0000] [7] [INFO] Listening at: http://0.0.0.0:80 (7)
+web-1  | [2026-12-03 18:34:18 +0000] [7] [INFO] Using worker: sync
+web-1  | [2026-12-03 18:34:18 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | [2026-12-03 18:34:19 +0000] [9] [INFO] Booting worker with pid: 9
+--- health states ---
+web: healthy  db: healthy
+
+ALLOWED PATH 1: web -> db:5432 over compose network
+  reachable: ('172.20.0.2', 5432)
+
+BLOCKED PATH 1: db port NOT published (see '5432/tcp' with no 0.0.0.0 mapping in ps above)
+
+BLOCKED PATH 2: anonymous user -> /admin/dashboard
+  -> 302 http://127.0.0.1:8080/login?next=%2Fadmin%2Fdashboard
+
+BLOCKED PATH 3: student session -> /admin/dashboard (see t1_http_workflow.txt: 403)
+
+ALLOWED PATH 2: browser -> app on published port 80
+  GET /login -> 200

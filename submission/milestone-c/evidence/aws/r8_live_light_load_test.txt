@@ -1,0 +1,49 @@
+=== BEFORE LOAD TEST ===
+ 22:59:14 up  2:04,  0 users,  load average: 0.00, 0.01, 0.00
+               total        used        free      shared  buff/cache   available
+Mem:            3835         457        2728          13         649        3148
+Swap:              0           0           0
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O          BLOCK I/O     PIDS
+c488732c4296   cloud-portal-web-1   4.18%     207.7MiB / 3.746GiB   5.42%     622kB / 915kB    63.5MB / 0B   4
+e9da4dfad92f   cloud-portal-db-1    0.02%     22.09MiB / 3.746GiB   0.58%     3.8kB / 3.58kB   0B / 242kB    8
+
+=== DURING LOAD TEST ===
+ 22:59:29 up  2:04,  0 users,  load average: 0.08, 0.03, 0.01
+               total        used        free      shared  buff/cache   available
+Mem:            3835         457        2728          13         649        3148
+Swap:              0           0           0
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+c488732c4296   cloud-portal-web-1   9.41%     208MiB / 3.746GiB     5.42%     855kB / 1.43MB    63.5MB / 0B   4
+e9da4dfad92f   cloud-portal-db-1    0.34%     22.59MiB / 3.746GiB   0.59%     54.3kB / 59.4kB   0B / 406kB    8
+
+=== AFTER LOAD TEST ===
+ 22:59:43 up  2:04,  0 users,  load average: 0.06, 0.03, 0.00
+               total        used        free      shared  buff/cache   available
+Mem:            3835         460        2725          14         650        3145
+Swap:              0           0           0
+CONTAINER ID   NAME                 CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O     PIDS
+c488732c4296   cloud-portal-web-1   0.01%     207.6MiB / 3.746GiB   5.41%     1.06MB / 1.88MB   63.5MB / 0B   4
+e9da4dfad92f   cloud-portal-db-1    0.02%     22.66MiB / 3.746GiB   0.59%     113kB / 119kB     0B / 438kB    8
+
+{
+  "target_urls": [
+    "http://35.171.191.160/healthz",
+    "http://35.171.191.160/login"
+  ],
+  "concurrency": 10,
+  "duration_seconds": 20.88,
+  "total_requests": 535,
+  "requests_per_second": 25.63,
+  "http_statuses": {
+    "200": 530
+  },
+  "errors": 5,
+  "timeouts": 0,
+  "error_rate_pct": 0.93,
+  "latency_ms": {
+    "min": 279.95,
+    "avg": 377.28,
+    "p95": 448.03,
+    "max": 1422.38
+  }
+}

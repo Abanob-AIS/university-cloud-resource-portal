@@ -1,0 +1,165 @@
+# Live read-only AWS audit transcript — 2026-12-14
+
+**Principal:** `arn:aws:sts::463639139419:assumed-role/voclabs/user5294902=...` (operator)
+**Region:** `us-east-1` · **Profile:** `default`
+**Window (UTC):** 2026-12-14T11:35Z – 2026-12-14T11:45Z
+**Operations:** read-only `describe-*`, `get-*`, `list-*`, `sts:GetCallerIdentity`, SSM `AWS-RunShellScript` with read-only commands, and three external TCP/HTTP probes.
+**Nothing was created, changed or deleted.**
+
+---
+
+## 1. Identity and region
+
+```
+$ aws sts get-caller-identity --profile default --region us-east-1
+{
+    "UserId": "AROAWX4YL2RNQ5TA7G5TJ:user5294902=Abanob_Yousry_Fahmy_Abdelmaseh",
+    "Account": "463639139419",
+    "Arn": "arn:aws:sts::463639139419:assumed-role/voclabs/user5294902=Abanob_Yousry_Fahmy_Abdelmaseh"
+}
+```
+
+The local profile stores a region of `<not set>`; every command in this audit passes `--region us-east-1` explicitly.
+
+## 2. EC2
+
+```
+{ "State": "running", "Type": "t3.medium", "AMI": "ami-03131b864b200af53",
+  "AZ": "us-east-1a", "PubIP": "54.198.188.120", "PrivIP": "10.0.1.203",
+  "VPC": "vpc-0075eda2dbbaa4cd1", "Subnet": "subnet-001a90f152e47de76",
+  "SG": [{"GroupId": "sg-0e0be26c2d2df33f1", "GroupName": "portal-web"}],
+  "IAM": "arn:aws:iam::463639139419:instance-profile/LabInstanceProfile",
+  "Root": "/dev/xvda", "IMDS": "required", "Launch": "2026-12-14T11:20:34+00:00",
+  "Arch": "x86_64", "KeyName": null }
+
+MetadataOptions: HttpTokens=required, HttpPutResponseHopLimit=2,
+                 HttpEndpoint=enabled, InstanceMetadataTags=disabled
+EbsOptimized: false
+BlockDevices: /dev/xvda -> vol-0daae1de79e5263a8 (DeleteOnTermination=true)
+              /dev/sdf  -> vol-003dc4ec99ae8426f (DeleteOnTermination=false)
+```
+
+`describe-images ami-03131b864b200af53` → `al2023-ami-2023.12.20261204.0-kernel-6.18-x86_64`, owner `137112412989` (Amazon), `x86_64`, created `2026-12-03T23:45:34Z`.
+
+```
+$ aws ec2 describe-instance-status --include-all-instances
+InstanceState=running  InstanceStatus=ok  SystemStatus=ok  AttachedEbsStatus=ok
+```
+
+Only one instance exists in the account: `i-0bc74fff2cdfe0f17`.
+
+## 3. VPC, subnets, routes, IGW, NAT
+
+```
+VPC vpc-0075eda2dbbaa4cd1: Cidr=10.0.0.0/16, IsDefault=false,
+     enableDnsSupport=true, enableDnsHostnames=true
+Public  subnet-001a90f152e47de76: 10.0.1.0/24, us-east-1a, MapPublicIpOnLaunch=true
+Private subnet-074f5bef179373bbb: 10.0.2.0/24, us-east-1a, MapPublicIpOnLaunch=false
+
+rtb-0445063f4cd58684b (public)  -> subnet-001a90f152e47de76
+   routes: 10.0.0.0/16 local ; 0.0.0.0/0 igw-0a1e2d18ee146a25a (active)
+rtb-053626ae3d2d124b9 (private) -> subnet-074f5bef179373bbb
+   routes: 10.0.0.0/16 local only
+
+igw-0a1e2d18ee146a25a: attached to vpc-0075eda2dbbaa4cd1 (available)
+nat-gateways in vpc-0075eda2dbbaa4cd1: [] (none)
+vpc-endpoints: [] (none)
+elastic IPs: [] (none)
+```
+
+## 4. Security group `sg-0e0be26c2d2df33f1` (`portal-web`)
+
+```
+Inbound : tcp 80  <- 0.0.0.0/0  ("Public HTTP access to Flask/Gunicorn MVP")   (only rule)
+Egress  : -1     -> 0.0.0.0/0   ("Allow outbound ... OS updates, Docker pulls, SSM, S3")
+No rule for tcp 22. No rule for tcp 5432.
+Description: "CSE363 University Cloud Portal web security group (HTTP 80 public,
+              SSM administration, no DB port 5432)"
+```
+
+## 5. Network path probes (from the audit workstation, current public IP)
+
+```
+HTTP  http://54.198.188.120/healthz  -> 200  {"status":"ok"}      ALLOWED
+TCP   54.198.188.120:5432            -> timeout                   BLOCKED
+TCP   54.198.188.120:22              -> timeout                   BLOCKED
+```
+
+## 6. EBS
+
+```
+vol-003dc4ec99ae8426f: 10 GiB, gp3, us-east-1a, Encrypted=true, state=in-use,
+   attached i-0bc74fff2cdfe0f17 /dev/sdf, DeleteOnTermination=false, 3000 IOPS
+vol-0daae1de79e5263a8:  8 GiB, gp3, us-east-1a, Encrypted=true, state=in-use,
+   attached /dev/xvda, DeleteOnTermination=true
+Only these two volumes exist in the account.
+
+snap-0dc4ff5953475a71d: completed 100%, encrypted, source vol-003dc4ec99ae8426f,
+   started 2026-12-12T20:36:13Z, "Pre-Phase2 migration backup 2026-12-12"
+snap-0a90528735b7dc78b: completed 100%, encrypted, source vol-003dc4ec99ae8426f,
+   started 2026-12-07T22:51:27Z, "cloud-portal db backup 20261207-2251"
+No other snapshot exists.
+```
+
+## 7. S3 bucket `cse363-portal-attachments-abanob-2026`
+
+```
+get-bucket-location   : null (us-east-1)
+get-bucket-versioning : Enabled
+get-bucket-encryption : SSEAlgorithm=AES256, BucketKeyEnabled=false,
+                        SSE-C blocked
+get-public-access-block: BlockPublicAcls=true, IgnorePublicAcls=true,
+                        BlockPublicPolicy=true, RestrictPublicBuckets=true
+get-bucket-policy-status: NoSuchBucketPolicy (no bucket policy exists)
+get-bucket-lifecycle-configuration: NoSuchLifecycleConfiguration
+list-buckets: only cse363-portal-attachments-abanob-2026 exists
+```
+
+Object listing was **not** requested in this audit: the instruction forbids listing private user objects.
+
+## 8. SSM and host/container runtime (read-only)
+
+```
+ssm describe-instance-information
+  i-0bc74fff2cdfe0f17 | PingStatus=Online | Platform=Linux | Agent=3.3.5828.0
+  ComputerName=ip-10-0-1-203.ec2.internal | LastPing 2026-12-14T13:32:38+02:00
+```
+
+On-instance read-only commands (SSM `AWS-RunShellScript`, 2026-12-14T11:41Z):
+
+```
+docker ps
+  cloud-portal-web-1 | cloud-portal-web:latest | Up 20 minutes (healthy) | 0.0.0.0:80->80/tcp
+  cloud-portal-db-1  | postgres:16-alpine         | Up 20 minutes (healthy) | 5432/tcp     (not published)
+
+docker compose config --quiet  -> exit 0
+curl http://127.0.0.1/healthz  -> {"status":"ok"}  HTTP=200
+pg_isready                     -> /run/postgresql:5432 - accepting connections
+counts (psql): users=4, servers=6, booking_requests=0, attachments=0
+alembic_version.version_num    -> 9c4d1e7a3b2f
+
+findmnt /mnt/ebs-pgdata -> /mnt/ebs-pgdata  /dev/nvme1n1  ext4  rw,relatime,seclabel
+df -h  /dev/nvme1n1 9.8G used 48M avail 9.2G 1% /mnt/ebs-pgdata
+       /dev/nvme0n1p1 8.0G used 4.3G avail 3.8G 54% /
+lsblk  nvme0n1 8G disk / nvme0n1p1 8G xfs / / nvme1n1 10G ext4 /mnt/ebs-pgdata
+ls -ld /mnt/ebs-pgdata/pgdata -> drwx------ 70 70 /mnt/ebs-pgdata/pgdata
+docker inspect cloud-portal-db-1 -> bind:/mnt/ebs-pgdata/pgdata->/var/lib/postgresql/data
+uptime -> up 21 min
+```
+
+`scripts/check_ebs_mount.sh` printed:
+`PGDATA_HOST_BIND not set: local named-volume mode (EBS guard not applicable).`
+Cause: the audit shell did not export the project environment file, so the guard took its local-mode branch. The bind mount itself is proven by `docker inspect` above. No mount, format, restore or container action was performed.
+
+## 9. Cost evidence
+
+```
+aws ce get-cost-and-usage (2026-12-01 .. 2026-12-14, DAILY, UnblendedCost)
+  every day: Amount "0", Unit USD, "Estimated": true
+```
+
+No invoice exists in the Learner Lab. The `$42.67/month` figure stays an estimate.
+
+## 10. IAM
+
+See `docs/evidence/aws/r3_labrole_policy.txt` for the full capture and the exact `AccessDenied` transcripts.

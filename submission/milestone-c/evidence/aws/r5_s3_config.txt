@@ -1,0 +1,33 @@
+﻿=== get-public-access-block ===
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+=== get-bucket-versioning ===
+{
+    "Status": "Enabled"
+}
+=== get-bucket-encryption ===
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+=== s3 ls --recursive ===
+2026-12-06 22:47:11  150691987 deployment/university-cloud-resource-portal.zip
