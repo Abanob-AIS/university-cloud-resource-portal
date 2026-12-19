@@ -1,0 +1,129 @@
+﻿{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-057063bffa62cbb6f",
+                    "RouteTableId": "rtb-0445063f4cd58684b",
+                    "SubnetId": "subnet-001a90f152e47de76",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-0445063f4cd58684b",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "GatewayId": "igw-0a1e2d18ee146a25a",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "CSE363"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "demo"
+                },
+                {
+                    "Key": "Application",
+                    "Value": "cse363-portal"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "cse363-portal-public-rt"
+                }
+            ],
+            "VpcId": "vpc-0075eda2dbbaa4cd1",
+            "OwnerId": "463639139419"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-087789d0b3ae1fc5f",
+                    "RouteTableId": "rtb-053626ae3d2d124b9",
+                    "SubnetId": "subnet-074f5bef179373bbb",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-053626ae3d2d124b9",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "ManagedBy",
+                    "Value": "terraform"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "demo"
+                },
+                {
+                    "Key": "Application",
+                    "Value": "cse363-portal"
+                },
+                {
+                    "Key": "Name",
+                    "Value": "cse363-portal-private-rt"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "CSE363"
+                }
+            ],
+            "VpcId": "vpc-0075eda2dbbaa4cd1",
+            "OwnerId": "463639139419"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-0b9b00cb79e3a4f71",
+                    "RouteTableId": "rtb-0d2775c1e0f2101ee",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-0d2775c1e0f2101ee",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-0075eda2dbbaa4cd1",
+            "OwnerId": "463639139419"
+        }
+    ]
+}

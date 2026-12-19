@@ -1,0 +1,10 @@
+# Final local test run — 2026-12-14
+
+Command: pytest -q tests -p no:cacheprovider
+Environment: Python 3.12.16 test container; disposable PostgreSQL 16 database named cloud_portal_test.
+Purpose: verify the future-start booking validation and the existing booking, authorization, storage and student-management tests.
+Credentials are not printed in this transcript.
+
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed in 63.53s (0:01:03)

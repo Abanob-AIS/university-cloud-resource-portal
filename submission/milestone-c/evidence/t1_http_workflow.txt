@@ -1,0 +1,24 @@
+
+### health endpoint
+{"status":"ok"}
+ OK
+
+### student login (alice@student.example)
+login -> 302 (302 expected)
+
+### student creates a booking request
+booking POST -> 302 (302 expected)
+
+### admin login (admin@example.edu)
+admin login -> 302
+
+### admin approves the pending booking
+approve POST -> 302
+
+### isolation: student cannot reach admin pages
+student GET /admin/dashboard -> 403
+
+### isolation: other student cannot read alice's booking
+bob GET /student/bookings/1 -> 404
+
+E2E CHECK: ALL STEPS PASSED

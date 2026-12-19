@@ -1,0 +1,18 @@
+Testing S3 versioning via EC2 LabRole on s3://cse363-portal-attachments-abanob-2026/validation/antigravity/20261207T224851Z/sample.txt
+{
+  "role_arn": "arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17",
+  "key": "validation/antigravity/20261207T224851Z/sample.txt",
+  "v1_id": "0SxMGXaALO9tbUcgJe42kM04g_Mnrde6",
+  "v2_id": "pUMdLmy40Y9c82PxpiRfNfWxOKB4fy8O",
+  "v1_sse": "AES256",
+  "v2_sse": "AES256",
+  "versions_count": 2,
+  "version_ids": [
+    "pUMdLmy40Y9c82PxpiRfNfWxOKB4fy8O",
+    "0SxMGXaALO9tbUcgJe42kM04g_Mnrde6"
+  ],
+  "v1_body": "ANTIGRAVITY-V1",
+  "v2_body": "ANTIGRAVITY-V2-OVERWRITE",
+  "anonymous_http_status": 403,
+  "cleanup_result": "REMAINING_VERSIONS: 0 DELETE_MARKERS: 0"
+}

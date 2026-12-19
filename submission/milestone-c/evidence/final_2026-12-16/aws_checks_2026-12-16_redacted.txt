@@ -1,0 +1,94 @@
+REDACTED COPY of owner-provided terminal output: aws_checks_2026-12-16_owner-provided.txt
+Original file not changed. Date: 16 December 2026 (from the owner-provided file name; the output contains no timestamp).
+Redactions: local user name and host name, AWS account ID, lab user name, personal ARN suffix, public IPv4 address, S3 bucket name.
+Preserved: command names, service names, resource IDs (instance, volumes, snapshot), resource characteristics, timestamps printed by AWS, check results.
+Note: the caller identity is the local AWS CLI operator's voclabs assumed-role session, not the EC2 LabRole.
+
+<LOCAL_USER>@<LOCAL_HOST> MINGW64 ~ (main)
+$ Git Bascd /c/test_c/portal
+INSTANCE_ID=i-0bc74fff2cdfe0f17 S3_BUCKET=<S3_BUCKET_NAME> bash scripts/aws_checks.sh
+git: 'Bascd' is not a git command. See 'git --help'.
+bash: scripts/aws_checks.sh: No such file or directory
+
+<LOCAL_USER>@<LOCAL_HOST> MINGW64 ~ (main)
+$ ^C
+
+<LOCAL_USER>@<LOCAL_HOST> MINGW64 ~ (main)
+$ cd /c/test_c/portal
+INSTANCE_ID=i-0bc74fff2cdfe0f17 S3_BUCKET=<S3_BUCKET_NAME> bash scripts/aws_checks.sh
+AWS CLI version : aws-cli/2.43.3 Python/3.14.10 Windows/11 script-exe/AMD64
+Region          : us-east-1
+Caller identity : arn:aws:sts::<AWS_ACCOUNT_ID>:assumed-role/voclabs/<LAB_USER>=<PERSONAL_NAME>
+
+=== 1/5 EC2 describe-instances (i-0bc74fff2cdfe0f17) ===
+-------------------------------------------------------------------------------
+|                              DescribeInstances                              |
++----------+------------------------------------------------------------------+
+|  IAM     |  arn:aws:iam::<AWS_ACCOUNT_ID>:instance-profile/LabInstanceProfile   |
+|  PublicIP|  <PUBLIC_IP>                                                  |
+|  State   |  running                                                         |
+|  Type    |  t3.medium                                                       |
+|  Zone    |  us-east-1a                                                      |
++----------+------------------------------------------------------------------+
+||                                    SG                                     ||
+|+---------------------------------------------------------------------------+|
+||  portal-web                                                               ||
+|+---------------------------------------------------------------------------+|
+
+
+=== 2/5 EC2 instance status checks (i-0bc74fff2cdfe0f17) ===
+-----------------------------------
+|     DescribeInstanceStatus      |
++----------+-----------+----------+
+| Instance |   State   | System   |
++----------+-----------+----------+
+|  ok      |  running  |  ok      |
++----------+-----------+----------+
+
+
+=== 3/5 EBS volumes attached to i-0bc74fff2cdfe0f17 ===
+---------------------------------------------------------------------
+|                          DescribeVolumes                          |
++-----------+-------------------------+----------+---------+--------+
+|  Device   |           ID            | SizeGiB  |  State  | Type   |
++-----------+-------------------------+----------+---------+--------+
+|  /dev/xvda|  vol-0daae1de79e5263a8  |  8       |  in-use |  gp3   |
+|  /dev/sdf |  vol-003dc4ec99ae8426f  |  10      |  in-use |  gp3   |
++-----------+-------------------------+----------+---------+--------+
+
+
+=== 4/5 EBS snapshots (tag:Project=CSE363) ===
+----------------------------------------------------------------------------------------------------------------------------------------------
+|                                                              DescribeSnapshots                                                             |
++------------------------+------------------------+------------+------------------------------------+----------------------------------------+
+|  snap-0a90528735b7dc78b|  vol-003dc4ec99ae8426f |  completed |  2026-12-07T22:51:27.013000+00:00  |  cloud-portal db backup 20261207-2251  |
++------------------------+------------------------+------------+------------------------------------+----------------------------------------+
+
+
+=== 5/5 S3 object listing (s3://<S3_BUCKET_NAME>) ===
+2026-12-06 22:47:11  150691987 deployment/university-cloud-resource-portal.zip
+
+=== 5/5b S3 versioning status (<S3_BUCKET_NAME>) ===
+{
+    "Status": "Enabled"
+}
+
+
+=== 5/5c S3 public access block (<S3_BUCKET_NAME>) ===
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+
+
+Summary: executed_checks=7, skipped_sections=0, services_checked=3 (EC2 S3 EBS)
+aws_checks: all executed commands succeeded
+
+<LOCAL_USER>@<LOCAL_HOST> MINGW64 /c/test_c/portal (main)
+$ ^C
+
+<LOCAL_USER>@<LOCAL_HOST> MINGW64 /c/test_c/portal (main)

@@ -1,0 +1,31 @@
+Docker Validation Output (Local Windows Docker Desktop 29.9.3, Date: 2026-12-10)
+=== 4. DOCKER COMPOSE CONFIG VALIDATION ===
+compose.yaml + override config --quiet -> OK
+compose.yaml + compose.ec2.yaml + override config --quiet -> OK
+
+=== 5. DOCKER IMAGE BUILD ===
+Build context transferred: 16.05kB (reduced from 719.34MB after .dockerignore fix)
+Built: cloud-portal-web:phase2-check (image ID ac8be13c35d8, 330MB disk / 81.8MB content)
+Non-root container user: uid=10001(portal) gid=10001(portal) groups=10001(portal)
+Compiler check: no-compiler (no gcc in runtime stage)
+
+=== 5B. DOCKER IMAGE SECRET/STATE EXCLUSION CHECK ===
+Checked /app inside container for infrastructure/, .terraform, *.tfstate*, *.tfvars*, *.tfplan, terraform-state-backup.json, .aws, .env, *.pem, *.key:
+CLEAN_IMAGE_VERIFIED (0 matches)
+
+=== 6. DOCKER COMPOSE STACK E2E ===
+portal-p2-local-db-1    postgres:16-alpine              Up (healthy)   5432/tcp (no host port published)
+portal-p2-local-web-1   cloud-portal-web:phase2-check   Up (healthy)   0.0.0.0:18080->80/tcp
+DB published ports: ''
+Container migration: Running upgrade -> 2b0258b11c6b -> 9c4d1e7a3b2f
+Seeded: admin admin@example.edu, student alice@student.example, student bob@student.example, student carla@student.example, server lab-cpu-01, server lab-cpu-02, server lab-gpu-01, server lab-mem-01, server lab-legacy-01, server lab-arm-01
+[PASS] Docker /healthz -> 200 ok
+[PASS] Docker admin login
+[PASS] Docker /admin/users created student + showed one-time temp password
+[PASS] Docker temp password never shown again after refresh
+[PASS] Docker first-login redirect & portal guard active
+[PASS] Docker password change completed & unlocked student portal
+[PASS] Docker booking #1 created and approved
+[PASS] Docker deactivated student login rejected (403)
+[PASS] Docker bookings preserved after deactivation + booking search works
+DOCKER PHASE 2 E2E: ALL CHECKS PASSED

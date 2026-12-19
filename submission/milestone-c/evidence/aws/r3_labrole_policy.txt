@@ -1,0 +1,216 @@
+# R3 — `LabRole` policy-document evidence (read-only capture attempt)
+
+**Capture date/time (UTC):** 2026-12-14T11:37Z – 2026-12-14T11:44Z
+**Account:** `463639139419` (AWS Academy Learner Lab)
+**Region:** `us-east-1`
+**Tooling:** AWS CLI v2 with local profile `default`; AWS Systems Manager `AWS-RunShellScript` on `i-0bc74fff2cdfe0f17` for the EC2-side test.
+**Write operations performed:** none. Every call below is `get-*`, `list-*`, `describe-*` or `sts:GetCallerIdentity`.
+**Result summary:** role attachment **VERIFIED**; trust policy **VERIFIED**; inline policies **VERIFIED empty**; managed policy list **VERIFIED (7)**; policy *document* of the three customer-managed VocLab policies **ACCESS DENIED from both principals** — this file records the exact error text.
+
+---
+
+## 1. Operator (local) principal
+
+```
+$ aws sts get-caller-identity --profile default --region us-east-1
+{
+    "UserId": "AROAWX4YL2RNQ5TA7G5TJ:user5294902=Abanob_Yousry_Fahmy_Abdelmaseh",
+    "Account": "463639139419",
+    "Arn": "arn:aws:sts::463639139419:assumed-role/voclabs/user5294902=Abanob_Yousry_Fahmy_Abdelmaseh"
+}
+```
+
+This is the **operator** identity (`voclabs`). It is not the EC2 workload identity.
+
+## 2. Instance profile → role (operator side, 2026-12-14T11:37:14Z)
+
+```
+$ aws iam get-instance-profile --instance-profile-name LabInstanceProfile
+{
+    "Profile": "LabInstanceProfile",
+    "Path": "/",
+    "Roles": [
+        {
+            "Name": "LabRole",
+            "Arn": "arn:aws:iam::463639139419:role/LabRole",
+            "RID": "AROAWX4YL2RNZFMFZRXKU",
+            "Path": "/"
+        }
+    ]
+}
+
+$ aws ec2 describe-iam-instance-profile-associations --filters Name=instance-id,Values=i-0bc74fff2cdfe0f17
+[
+    {
+        "Id": "iip-assoc-0c8183bfdc8501401",
+        "State": "associated",
+        "Instance": "i-0bc74fff2cdfe0f17"
+    }
+]
+```
+
+## 3. Role metadata and trust policy
+
+```
+$ aws iam get-role --role-name LabRole
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "LabRole",
+        "RoleId": "AROAWX4YL2RNZFMFZRXKU",
+        "Arn": "arn:aws:iam::463639139419:role/LabRole",
+        "CreateDate": "2026-12-04T18:47:31+00:00",
+        "AssumeRolePolicyDocument": { <52 service principals, see below> }
+    }
+}
+```
+
+Trust policy, summarised from the full JSON (not quoted in full here, 52 entries):
+
+```
+Version    : 2012-10-17
+Statements : 1
+Effect     : Allow
+Action     : sts:AssumeRole
+Principal  : Service = [ 52 AWS service principals, including
+             ec2.amazonaws.com, ssm.amazonaws.com, s3.amazonaws.com,
+             lambda.amazonaws.com, ecs-tasks.amazonaws.com,
+             eks.amazonaws.com, cloudformation.amazonaws.com, ... ]
+```
+
+This is the AWS Academy lab-managed trust policy. It is broad by design and is **not** a project-authored policy.
+
+## 4. Inline (role-embedded) policies
+
+```
+$ aws iam list-role-policies --role-name LabRole
+{
+    "PolicyNames": []
+}
+```
+
+**Confirmed: `LabRole` has no inline policies.** The permission statements therefore live only in the seven attached managed policies below.
+
+## 5. Attached managed policies (7)
+
+| # | Policy name | ARN | Owner |
+|---|---|---|---|
+| 1 | `c234022a5883450l18924499t1w463639139419-VocLabPolicy1-3MweA3ipeYUA` | `arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy1-3MweA3ipeYUA` | Learner Lab (customer-managed) |
+| 2 | `c234022a5883450l18924499t1w463639139419-VocLabPolicy2-f3KPbhMpzFse` | `arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy2-f3KPbhMpzFse` | Learner Lab (customer-managed) |
+| 3 | `c234022a5883450l18924499t1w463639139419-VocLabPolicy3-LDKgKek7HqXs` | `arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy3-LDKgKek7HqXs` | Learner Lab (customer-managed) |
+| 4 | `AmazonSSMManagedInstanceCore` | `arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore` | AWS managed |
+| 5 | `AmazonEKSClusterPolicy` | `arn:aws:iam::aws:policy/AmazonEKSClusterPolicy` | AWS managed |
+| 6 | `AmazonEC2ContainerRegistryReadOnly` | `arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly` | AWS managed |
+| 7 | `AmazonEKSWorkerNodePolicy` | `arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy` | AWS managed |
+
+Policies 5–7 come with the lab role and are not required by this project. They are listed, not changed.
+
+## 6. Policy-document retrieval from the operator principal — DENIED
+
+```
+$ aws iam get-policy --policy-arn arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy1-3MweA3ipeYUA
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPolicy operation:
+User: arn:aws:sts::463639139419:assumed-role/voclabs/user5294902=Abanob_Yousry_Fahmy_Abdelmaseh
+is not authorized to perform: iam:GetPolicy on resource: policy
+arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy1-3MweA3ipeYUA
+with an explicit deny in an identity-based policy:
+arn:aws:iam::463639139419:policy/Pvoclabs1
+(authorization id 63fk96xo9c3p6aw0fcs8sif8b)
+
+$ aws iam list-policy-versions --policy-arn arn:aws:iam::463639139419:policy/...-VocLabPolicy1-3MweA3ipeYUA
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListPolicyVersions operation:
+User: arn:aws:sts::463639139419:assumed-role/voclabs/user5294902=Abanob_Yousry_Fahmy_Abdelmaseh
+is not authorized to perform: iam:ListPolicyVersions on resource: policy ...-VocLabPolicy1-3MweA3ipeYUA
+with an explicit deny in an identity-based policy:
+arn:aws:iam::463639139419:policy/Pvoclabs1
+(authorization id eeqpgd424lt26vom5osgd0snr)
+```
+
+**Meaning:** the operator policy `Pvoclabs1` carries an explicit `Deny` for `iam:GetPolicy` and `iam:ListPolicyVersions` on the customer-managed policy namespace. An explicit deny cannot be overridden by any allow statement, and the project must not try to remove it.
+
+## 7. Policy-document retrieval from the EC2 instance role — DENIED
+
+The same calls were executed **on the instance** through SSM, so they ran with `LabRole` credentials from IMDSv2.
+
+```
+$ aws sts get-caller-identity            # on EC2, 2026-12-14T11:41Z
+{
+    "UserId": "AROAWX4YL2RNZFMFZRXKU:i-0bc74fff2cdfe0f17",
+    "Account": "463639139419",
+    "Arn": "arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17"
+}
+
+$ aws iam get-policy --policy-arn arn:aws:iam::463639139419:policy/...-VocLabPolicy1-3MweA3ipeYUA
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetPolicy operation:
+User: arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17
+is not authorized to perform: iam:GetPolicy on resource: policy ...-VocLabPolicy1-3MweA3ipeYUA
+with an explicit deny in an identity-based policy:
+arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy2-f3KPbhMpzFse
+(authorization id 6memsw93cn2246tpilxo5i6da)
+
+$ aws iam list-policy-versions --policy-arn arn:aws:iam::463639139419:policy/...-VocLabPolicy1-3MweA3ipeYUA
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListPolicyVersions operation:
+User: arn:aws:sts::463639139419:assumed-role/LabRole/i-0bc74fff2cdfe0f17
+is not authorized to perform: iam:ListPolicyVersions on resource: policy ...-VocLabPolicy1-3MweA3ipeYUA
+with an explicit deny in an identity-based policy:
+arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy2-f3KPbhMpzFse
+(authorization id bpfc4i8mvck6o5eornyhnemzx)
+
+$ aws iam get-policy --policy-arn arn:aws:iam::463639139419:policy/...-VocLabPolicy2-f3KPbhMpzFse
+aws: [ERROR]: An error occurred (AccessDenied) ... with an explicit deny in an identity-based policy:
+arn:aws:iam::463639139419:policy/c234022a5883450l18924499t1w463639139419-VocLabPolicy2-f3KPbhMpzFse
+(authorization id agaoyv1dne06dvw2moy4am87k)
+```
+
+**Key point:** the deny is evaluated **inside the role's own attached policy**, `VocLabPolicy2`. The workload role therefore denies itself the ability to read its own policy documents. The operator principal is denied by a different policy, `Pvoclabs1`.
+
+## 8. Control test — the identity itself is not broken
+
+To prove that the denial is specific to the customer-managed lab policies and not a credential or CLI problem, an **AWS-managed** policy document was retrieved with the same operator credentials:
+
+```
+$ aws iam get-policy --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+{
+    "Name": "AmazonSSMManagedInstanceCore",
+    "Ver": "v2",
+    "Attach": 1,
+    "Desc": "The policy for Amazon EC2 Role to enable AWS Systems Manager service core functionality."
+}
+
+$ aws iam get-policy-version --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore --version-id v1
+{
+    "PolicyVersion": {
+        "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+                { "Effect": "Allow", "Action": [ "ssm:DescribeAssociation", "ssm:GetDocument", ... ] }
+            ]
+        }
+    }
+}
+```
+
+So `iam:GetPolicy` / `iam:GetPolicyVersion` work in this account. They fail **only** for the three customer-managed `VocLabPolicy*` documents.
+
+## 9. Conclusion for R3
+
+| Sub-item | Result |
+|---|---|
+| `LabInstanceProfile` → `LabRole` relationship | **VERIFIED** (§2, §3) |
+| Trust policy of `LabRole` | **VERIFIED** (§3) |
+| Inline policies | **VERIFIED empty** (§4) |
+| Attached managed policies (7) | **VERIFIED** (§5) |
+| Policy documents of the 3 customer-managed VocLab policies | **BLOCKED** — explicit deny from the operator principal (`Pvoclabs1`) **and** from the EC2 role (`VocLabPolicy2`) (§6, §7) |
+| AWS-managed policy document (control) | **VERIFIED readable** (§8) |
+
+Case **B** of the audit instruction applies: the policy document is inaccessible from both authorised contexts. The document-retrieval sub-requirement is **PARTIAL / BLOCKED**. The project must not claim least-privilege verification of `LabRole`, and must not attempt to remove or bypass the explicit deny.
+
+## 10. Screenshot record
+
+**Supplied by the project owner.** One terminal screenshot of the **operator** session (`--profile default`, assumed-role path `voclabs`) shows both `iam:GetPolicy` and `iam:ListPolicyVersions` on `VocLabPolicy1` returning `AccessDenied`, each with `an explicit deny in an identity-based policy: .../Pvoclabs1`.
+
+- Sanitised copy in this package: `evidence/aws/r3_operator_policy_read_denied.png`. The account number, the personal user ARN suffix and both authorization request IDs are hidden. The operation names, `AccessDenied`, the explicit-deny statement and the policy names `VocLabPolicy1` and `Pvoclabs1` are readable.
+- This image is **not** an EC2 `LabRole` session. The `LabRole` denial is recorded only as text in §7 above, and the two identities are never combined.
+- The image does not expose the policy JSON, so R3 stays **PARTIAL / BLOCKED**.
+
+No screenshot has been fabricated. The original owner file is kept outside the package; only the sanitised copy is inside it.

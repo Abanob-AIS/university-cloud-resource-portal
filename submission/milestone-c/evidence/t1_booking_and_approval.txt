@@ -1,0 +1,9 @@
+token len: 91
+2) create booking on server 1:
+   POST booking -> 302 (redirect: http://127.0.0.1:8080/student/bookings/1)
+3) booking history shows pending:
+xargs: unmatched double quote; by default quotes are special to xargs unless you use the -0 option
+5) admin approve:
+   POST approve -> 302 (redirect: http://127.0.0.1:8080/admin/bookings/1)
+6) student view now:
+xargs: unmatched double quote; by default quotes are special to xargs unless you use the -0 option

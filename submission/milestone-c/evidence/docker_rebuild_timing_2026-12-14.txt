@@ -1,0 +1,250 @@
+START 2026-12-14T22:45:59Z
+Docker server: 29.9.3
+Base image cache:
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+python:3.12-slim   5b5fe805d367        179MB         45.4MB        
+=== warm build (populate cache) ===
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.baseline
+#1 transferring dockerfile:
+#1 transferring dockerfile: 623B 0.0s done
+#1 DONE 0.2s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.1s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 1.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 741B done
+#5 DONE 0.1s
+
+#6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 153.16kB 0.0s done
+#7 DONE 0.1s
+
+#8 [2/5] WORKDIR /app
+#8 CACHED
+
+#9 [3/5] COPY requirements.txt .
+#9 DONE 0.1s
+
+#10 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#10 3.523 Collecting Flask==3.0.3 (from -r requirements.txt (line 1))
+#10 3.863   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#10 3.955 Collecting Flask-SQLAlchemy==3.1.1 (from -r requirements.txt (line 2))
+#10 4.070   Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl.metadata (3.4 kB)
+#10 4.185 Collecting Flask-Login==0.6.3 (from -r requirements.txt (line 3))
+#10 4.306   Downloading Flask_Login-0.6.3-py3-none-any.whl.metadata (5.8 kB)
+#10 4.450 Collecting Flask-WTF==1.2.1 (from -r requirements.txt (line 4))
+#10 4.550   Downloading flask_wtf-1.2.1-py3-none-any.whl.metadata (3.4 kB)
+#10 4.705 Collecting Flask-Migrate==4.0.7 (from -r requirements.txt (line 5))
+#10 4.824   Downloading Flask_Migrate-4.0.7-py3-none-any.whl.metadata (3.1 kB)
+#10 5.835 Collecting SQLAlchemy==2.0.32 (from -r requirements.txt (line 6))
+#10 5.945   Downloading SQLAlchemy-2.0.32-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.6 kB)
+#10 6.202 Collecting psycopg2-binary==2.9.9 (from -r requirements.txt (line 7))
+#10 6.320   Downloading psycopg2_binary-2.9.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.4 kB)
+#10 6.445 Collecting WTForms==3.1.2 (from -r requirements.txt (line 8))
+#10 6.570   Downloading wtforms-3.1.2-py3-none-any.whl.metadata (5.3 kB)
+#10 6.671 Collecting email-validator==2.2.0 (from -r requirements.txt (line 9))
+#10 6.870   Downloading email_validator-2.2.0-py3-none-any.whl.metadata (25 kB)
+#10 7.033 Collecting Werkzeug==3.0.3 (from -r requirements.txt (line 10))
+#10 7.140   Downloading werkzeug-3.0.3-py3-none-any.whl.metadata (3.7 kB)
+#10 7.695 Collecting boto3==1.34.144 (from -r requirements.txt (line 11))
+#10 7.850   Downloading boto3-1.34.144-py3-none-any.whl.metadata (6.6 kB)
+#10 7.958 Collecting gunicorn==22.0.0 (from -r requirements.txt (line 12))
+#10 8.070   Downloading gunicorn-22.0.0-py3-none-any.whl.metadata (4.4 kB)
+#10 8.210 Collecting pytest==8.3.2 (from -r requirements.txt (line 13))
+#10 8.330   Downloading pytest-8.3.2-py3-none-any.whl.metadata (7.5 kB)
+#10 8.447 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#10 8.559   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 8.654 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#10 8.741   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 8.901 Collecting click>=8.1.3 (from Flask==3.0.3->-r requirements.txt (line 1))
+#10 9.010   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 9.122 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r requirements.txt (line 1))
+#10 9.231   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 9.426 Collecting alembic>=1.9.0 (from Flask-Migrate==4.0.7->-r requirements.txt (line 5))
+#10 9.551   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#10 9.682 Collecting typing-extensions>=4.6.0 (from SQLAlchemy==2.0.32->-r requirements.txt (line 6))
+#10 9.785   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 10.09 Collecting greenlet!=0.4.17 (from SQLAlchemy==2.0.32->-r requirements.txt (line 6))
+#10 10.21   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#10 10.36 Collecting markupsafe (from WTForms==3.1.2->-r requirements.txt (line 8))
+#10 10.49   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 10.59 Collecting dnspython>=2.0.0 (from email-validator==2.2.0->-r requirements.txt (line 9))
+#10 10.73   Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+#10 10.85 Collecting idna>=2.0.0 (from email-validator==2.2.0->-r requirements.txt (line 9))
+#10 11.01   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#10 11.65 Collecting botocore<1.35.0,>=1.34.144 (from boto3==1.34.144->-r requirements.txt (line 11))
+#10 11.74   Downloading botocore-1.34.162-py3-none-any.whl.metadata (5.7 kB)
+#10 11.90 Collecting jmespath<2.0.0,>=0.7.1 (from boto3==1.34.144->-r requirements.txt (line 11))
+#10 12.06   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#10 12.18 Collecting s3transfer<0.11.0,>=0.10.0 (from boto3==1.34.144->-r requirements.txt (line 11))
+#10 12.26   Downloading s3transfer-0.10.4-py3-none-any.whl.metadata (1.7 kB)
+#10 12.40 Collecting packaging (from gunicorn==22.0.0->-r requirements.txt (line 12))
+#10 12.47   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 12.60 Collecting iniconfig (from pytest==8.3.2->-r requirements.txt (line 13))
+#10 12.73   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#10 12.82 Collecting pluggy<2,>=1.5 (from pytest==8.3.2->-r requirements.txt (line 13))
+#10 12.97   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#10 13.09 Collecting Mako (from alembic>=1.9.0->Flask-Migrate==4.0.7->-r requirements.txt (line 5))
+#10 13.19   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#10 13.31 Collecting python-dateutil<3.0.0,>=2.1 (from botocore<1.35.0,>=1.34.144->boto3==1.34.144->-r requirements.txt (line 11))
+#10 13.47   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#10 13.60 Collecting urllib3!=2.2.0,<3,>=1.25.4 (from botocore<1.35.0,>=1.34.144->boto3==1.34.144->-r requirements.txt (line 11))
+#10 13.75   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#10 14.02 Collecting six>=1.5 (from python-dateutil<3.0.0,>=2.1->botocore<1.35.0,>=1.34.144->boto3==1.34.144->-r requirements.txt (line 11))
+#10 14.16   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#10 14.26 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#10 14.91 Downloading flask_sqlalchemy-3.1.1-py3-none-any.whl (25 kB)
+#10 15.03 Downloading Flask_Login-0.6.3-py3-none-any.whl (17 kB)
+#10 15.14 Downloading flask_wtf-1.2.1-py3-none-any.whl (12 kB)
+#10 15.25 Downloading Flask_Migrate-4.0.7-py3-none-any.whl (21 kB)
+#10 15.37 Downloading SQLAlchemy-2.0.32-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+#10 16.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 4.7 MB/s eta 0:00:00
+#10 16.46 Downloading psycopg2_binary-2.9.9-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+#10 16.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 7.8 MB/s eta 0:00:00
+#10 16.94 Downloading wtforms-3.1.2-py3-none-any.whl (145 kB)
+#10 17.06 Downloading email_validator-2.2.0-py3-none-any.whl (33 kB)
+#10 17.15 Downloading werkzeug-3.0.3-py3-none-any.whl (227 kB)
+#10 17.28 Downloading boto3-1.34.144-py3-none-any.whl (139 kB)
+#10 17.40 Downloading gunicorn-22.0.0-py3-none-any.whl (84 kB)
+#10 17.51 Downloading pytest-8.3.2-py3-none-any.whl (341 kB)
+#10 17.63 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#10 17.75 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 17.84 Downloading botocore-1.34.162-py3-none-any.whl (12.5 MB)
+#10 19.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.5/12.5 MB 7.6 MB/s eta 0:00:00
+#10 19.61 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 19.74 Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+#10 19.87 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#10 19.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 6.4 MB/s eta 0:00:00
+#10 20.06 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#10 20.18 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 20.36 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 20.47 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#10 20.57 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#10 20.67 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#10 20.77 Downloading s3transfer-0.10.4-py3-none-any.whl (83 kB)
+#10 20.88 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 20.97 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#10 21.06 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 21.18 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#10 21.30 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#10 21.42 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#10 21.53 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#10 21.64 Installing collected packages: urllib3, typing-extensions, six, psycopg2-binary, pluggy, packaging, markupsafe, jmespath, itsdangerous, iniconfig, idna, greenlet, dnspython, click, blinker, WTForms, Werkzeug, SQLAlchemy, python-dateutil, pytest, Mako, Jinja2, gunicorn, email-validator, Flask, botocore, alembic, s3transfer, Flask-WTF, Flask-SQLAlchemy, Flask-Login, Flask-Migrate, boto3
+#10 26.87 Successfully installed Flask-3.0.3 Flask-Login-0.6.3 Flask-Migrate-4.0.7 Flask-SQLAlchemy-3.1.1 Flask-WTF-1.2.1 Jinja2-3.1.6 Mako-1.4.3 SQLAlchemy-2.0.32 WTForms-3.1.2 Werkzeug-3.0.3 alembic-1.20.1 blinker-1.9.0 boto3-1.34.144 botocore-1.34.162 click-8.5.1 dnspython-2.9.2 email-validator-2.2.0 greenlet-3.5.6 gunicorn-22.0.0 idna-3.22 iniconfig-2.3.1 itsdangerous-2.2.0 jmespath-1.1.0 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 psycopg2-binary-2.9.9 pytest-8.3.2 python-dateutil-2.9.0.post0 s3transfer-0.10.4 six-1.17.0 typing-extensions-4.16.0 urllib3-2.8.0
+#10 26.87 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 27.23 
+#10 27.23 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+#10 27.23 [notice] To update, run: pip install --upgrade pip
+#10 DONE 27.9s
+
+#11 [5/5] COPY . .
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 3.8s done
+#12 exporting manifest sha256:15f7940aa489ae8a4d238cd7f49859aaf8d988d851f8dc55096b1082a8dce6c8 0.0s done
+#12 exporting config sha256:14a090ba05369acfbe33ecb24ecc840b2ead26efaf34f1e1832891be39186bd8 0.0s done
+#12 exporting attestation manifest sha256:4a9377f797c3f00c2643890e22a44c3ade171d95ff1702bf7e68f2a387ce0162
+#12 exporting attestation manifest sha256:4a9377f797c3f00c2643890e22a44c3ade171d95ff1702bf7e68f2a387ce0162 0.0s done
+#12 exporting manifest list sha256:e6a3058de2d96d055a10bd185cf225600f677888bb81c28adc33c6af75a87b6c 0.0s done
+#12 naming to docker.io/library/cse363-rebuild-warm:latest done
+#12 unpacking to docker.io/library/cse363-rebuild-warm:latest
+#12 unpacking to docker.io/library/cse363-rebuild-warm:latest 2.9s done
+#12 DONE 7.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qhdqfm3wbck3fuusfsp6onnlk
+WARM Dockerfile.baseline rc=0 elapsed=41s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.84kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.7s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 741B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.08kB done
+#6 DONE 0.0s
+
+#7 [builder 1/4] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 2/6] RUN apt-get update  && apt-get install -y --no-install-recommends curl  && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [builder 2/4] WORKDIR /build
+#9 CACHED
+
+#10 [stage-1 4/6] WORKDIR /app
+#10 CACHED
+
+#11 [builder 3/4] COPY requirements.txt .
+#11 CACHED
+
+#12 [builder 4/4] RUN python -m venv /opt/venv  && /opt/venv/bin/pip install --no-cache-dir --upgrade pip  && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [stage-1 3/6] RUN groupadd --gid 10001 portal  && useradd --uid 10001 --gid portal --create-home --shell /usr/sbin/nologin portal  && mkdir -p /app/instance/uploads  && chown -R portal:portal /app/instance
+#13 CACHED
+
+#14 [stage-1 5/6] COPY --from=builder /opt/venv /opt/venv
+#14 CACHED
+
+#15 [stage-1 6/6] COPY --chown=portal:portal . .
+#15 DONE 0.2s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:dd2669a95b04f0ec9d237c4cb7ff1b9b3b4b1e61d28de80a7fbbc55f784a529f 0.0s done
+#16 exporting config sha256:e69dcc73eade36f0ce2928ca72fa81d5904a08388d8cfbe41e3638ba8314f6c1 0.0s done
+#16 exporting attestation manifest sha256:b9d03b83a4b428710cb1728c08e06ccaff0b4217677157aa415b0db3f6d4e6ce
+#16 exporting attestation manifest sha256:b9d03b83a4b428710cb1728c08e06ccaff0b4217677157aa415b0db3f6d4e6ce 0.0s done
+#16 exporting manifest list sha256:1f07e448d14c780c65e26ce42d942cf03b642b31a9fec6fe49138047c0fb3222 0.0s done
+#16 naming to docker.io/library/cse363-rebuild-warm:latest done
+#16 unpacking to docker.io/library/cse363-rebuild-warm:latest
+#16 unpacking to docker.io/library/cse363-rebuild-warm:latest 2.1s done
+#16 DONE 2.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/8u3j2ea74awk8nr2wxqbda894
+WARM Dockerfile rc=0 elapsed=6s
+TIMED Dockerfile.baseline run=1 rc=0 elapsed_ms=5353
+TIMED Dockerfile.baseline run=2 rc=0 elapsed_ms=3192
+TIMED Dockerfile.baseline run=3 rc=0 elapsed_ms=3030
+TIMED Dockerfile run=1 rc=0 elapsed_ms=3073
+TIMED Dockerfile run=2 rc=0 elapsed_ms=2986
+TIMED Dockerfile run=3 rc=0 elapsed_ms=2868
+=== cleanup temporary images ===
+Untagged: cse363-rebuild-warm:latest
+Deleted: sha256:1f07e448d14c780c65e26ce42d942cf03b642b31a9fec6fe49138047c0fb3222
+Untagged: cse363-rebuild-timed:latest
+Deleted: sha256:948c06025f825390e48b7941ede4c99ca077d1116c1e808e7b66f6c0306fd7da
+DONE 2026-12-14T22:47:09Z

@@ -1,0 +1,12 @@
+=== flask db upgrade (in web container) ===
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 2b0258b11c6b, initial schema
+
+=== flask portal seed ===
+Seeded: admin admin@example.edu, student alice@student.example, student bob@student.example, student carla@student.example, server lab-cpu-01, server lab-cpu-02, server lab-gpu-01, server lab-mem-01, server lab-legacy-01, server lab-arm-01
+
+=== healthz from host ===
+{"status":"ok"}
+
+=== login page ===
+200

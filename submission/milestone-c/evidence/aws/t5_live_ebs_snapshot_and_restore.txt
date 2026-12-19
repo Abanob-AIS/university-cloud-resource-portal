@@ -1,0 +1,107 @@
+=== Step 1: PostgreSQL CHECKPOINT (zero downtime) & backup.sh snapshot ===
+CHECKPOINT
+nvme0n1   8G 
+nvme1n1  10G /mnt/ebs-pgdata
+
+== Validating EBS volume vol-003dc4ec99ae8426f in us-east-1 ==
+------------------------------------------
+|             DescribeVolumes            |
++--------------+-------------------------+
+|  AZ          |  us-east-1a             |
+|  AttachState |  attached               |
+|  Device      |  /dev/sdf               |
+|  ID          |  vol-003dc4ec99ae8426f  |
+|  Instance    |  i-0bc74fff2cdfe0f17    |
+|  SizeGiB     |  10                     |
+|  State       |  in-use                 |
+|  Type        |  gp3                    |
++--------------+-------------------------+
+
+== Creating EBS snapshot for vol-003dc4ec99ae8426f ==
+Snapshot created: snap-0a90528735b7dc78b
+Waiting for completion (progress is shown as a percentage)...
+--------------------------------------------------
+|                DescribeSnapshots               |
++----------+-------------------------------------+
+|  Id      |  snap-0a90528735b7dc78b             |
+|  Progress|  100%                               |
+|  Start   |  2026-12-07T22:51:27.013000+00:00   |
+|  State   |  completed                          |
+|  Volume  |  vol-003dc4ec99ae8426f              |
++----------+-------------------------------------+
+
+Record this id in docs/evidence/aws/ as your restore point.
+Restore procedure: bash scripts/restore_snapshot.sh snap-0a90528735b7dc78b <az> [instance-id]
+
+Created and completed snapshot: snap-0a90528735b7dc78b
+
+=== Step 2: Create temporary 10 GiB gp3 volume from snapshot ===
+Temporary restore volume created: vol-05c921352b3f63ff0
+
+=== Step 3: Attach temporary volume as /dev/sdg ===
+
+=== Step 4: Read-only mount + isolated temporary Postgres verification ===
+NAME          SIZE TYPE FSTYPE LABEL            UUID                                 MOUNTPOINT
+nvme0n1         8G disk                                                              
+├─nvme0n1p1     8G part xfs    /                239603dd-8b56-4888-b8df-c9a81e255e60 /
+├─nvme0n1p127   1M part                                                              
+└─nvme0n1p128  10M part vfat                    B953-962C                            /boot/efi
+nvme1n1        10G disk ext4   cloud-portal-pgd b3169249-bced-4bf9-90cd-2ee24d6cbe1a /mnt/ebs-pgdata
+nvme2n1        10G disk ext4   cloud-portal-pgd b3169249-bced-4bf9-90cd-2ee24d6cbe1a 
+DETECTED_RESTORE_DEV=/dev/nvme2n1
+RESTORE_MOUNT_RO_OK
+total 136
+drwx------. 19   70   70  4096 Dec  7 20:54 .
+drwxr-xr-x.  4 root root  4096 Dec  6 21:24 ..
+-rw-------.  1   70   70     3 Dec  6 21:52 PG_VERSION
+drwx------.  6   70   70  4096 Dec  6 21:52 base
+drwx------.  2   70   70  4096 Dec  7 20:56 global
+drwx------.  2   70   70  4096 Dec  6 21:52 pg_commit_ts
+drwx------.  2   70   70  4096 Dec  6 21:52 pg_dynshmem
+-rw-------.  1   70   70  5743 Dec  6 21:52 pg_hba.conf
+-rw-------.  1   70   70  2640 Dec  6 21:52 pg_ident.conf
+drwx------.  4   70   70  4096 Dec  7 22:50 pg_logical
+drwx------.  4   70   70  4096 Dec  6 21:52 pg_multixact
+drwx------.  2   70   70  4096 Dec  6 21:52 pg_notify
+drwx------.  2   70   70  4096 Dec  6 21:52 pg_replslot
+drwx------.  2   70   70  4096 Dec  6 21:52 pg_serial
+PG_VERSION=16
+2ab2709a74fc468f748ba897adf2cba1cbb3334a85d1adb1e0583a3097ca021c
+/run/postgresql:5432 - accepting connections
+ users 
+-------
+     6
+(1 row)
+
+ servers 
+---------
+       6
+(1 row)
+
+ bookings 
+----------
+        3
+(1 row)
+
+portal-restore-verify
+ISOLATED_RESTORE_VERIFY_OK
+
+
+=== Step 5: Detach and delete temporary restore volume ===
+Deleted temporary volume: vol-05c921352b3f63ff0
+
+=== Final Attached Volumes ===
+[
+  {
+    "VolumeId": "vol-0daae1de79e5263a8",
+    "Size": 8,
+    "State": "in-use",
+    "Device": "/dev/xvda"
+  },
+  {
+    "VolumeId": "vol-003dc4ec99ae8426f",
+    "Size": 10,
+    "State": "in-use",
+    "Device": "/dev/sdf"
+  }
+]

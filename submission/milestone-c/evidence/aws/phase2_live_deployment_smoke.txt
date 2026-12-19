@@ -1,0 +1,43 @@
+Phase 2 Live AWS Deployment & Bounded Smoke Validation (2026-12-12)
+Target EC2: i-0bc74fff2cdfe0f17 (t3.medium, us-east-1a, Public IP: 54.89.0.214)
+
+=== Pre-Deployment Backups ===
+1. Phase 1 Image Tag Backup: cloud-portal-web:phase1-backup-20261212 (ID: 26dd890aa21c, Size: 934MB)
+2. Phase 1 File Backup: /home/ssm-user/phase1-backup-20261212T203526Z/
+3. PostgreSQL Logical Backup: /mnt/ebs-pgdata/backups/pre-phase2-20261212T203543Z/cloud_portal_pre_phase2.dump (24,193 bytes, chmod 600, verified pg_restore --list: 79 lines)
+4. Fresh Pre-Phase2 EBS Snapshot: snap-0dc4ff5953475a71d (vol-003dc4ec99ae8426f, 10 GiB, encrypted=true, state=completed, progress=100%, StartTime=2026-12-12T20:36:13.223Z)
+
+=== Runtime Transfer, Build & Pre-Swap Migration ===
+- Synced 53 LF-normalized runtime files (.dockerignore, Dockerfile, requirements.txt, config.py, run.py, app/, migrations/) via SHA256-verified archive
+- Preserved compose.yaml, compose.ec2.yaml, and .env (SHA256 hashes verified unchanged)
+- Built cloud-portal-web:latest (ID: d51f14c7a2db, Size: 215MB, uid=10001(portal), CLEAN_IMAGE_OK)
+- Ran migration before web swap: flask db upgrade -> 9c4d1e7a3b2f (head)
+- Verified existing users: users_check:4|all_active=true|any_must_change=false
+
+=== Web-Only Recreate & Health Checks ===
+- Executed: docker compose -f compose.yaml -f compose.ec2.yaml up -d --no-deps web
+- cloud-portal-web-1: cloud-portal-web:latest Up (healthy) 0.0.0.0:80->80/tcp
+- cloud-portal-db-1: postgres:16-alpine Up About an hour (healthy) 5432/tcp (DB_PUBLISHED_PORTS='')
+- EBS mount check_ebs_mount.sh: OK
+- External HTTP checks on http://54.89.0.214:
+  /healthz -> 200 {"status":"ok"}
+  /login -> 200
+  /admin/users -> 302 /login?next=%2Fadmin%2Fusers
+  /change-password -> 302 /login?next=%2Fchange-password
+
+=== Bounded Live Phase 2 Smoke Tests (SSM CommandId: 345bd6b5-7dd4-4772-95f7-4e47d7b26e48) ===
+[PASS] Live /admin/dashboard renders dynamic student activity overview
+[PASS] Live /admin/users created student + showed one-time temp password
+[PASS] Live temp password hidden on refresh
+[PASS] Live forced /change-password flow + student dashboard + 403 RBAC isolation
+[PASS] Live student search/detail + deactivate/reactivate & session eviction
+[PASS] Live /admin/bookings?date_to=9999-12-31 handled safely (HTTP 200)
+[PASS] Exact smoke accounts removed; baseline intact (users=4, servers=6, bookings=0, attachments=0)
+No tracebacks/errors in web logs
+
+=== Final Post-Deployment Database State ===
+alembic:9c4d1e7a3b2f
+users:4|all_active=true|any_must_change=false
+servers:6
+bookings:0
+attachments:0

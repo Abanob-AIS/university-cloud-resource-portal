@@ -1,0 +1,30 @@
+=== Docker quality improvements: verification (2026-12-03 18:38 UTC) ===
+--- 1) web container runs as NON-ROOT ---
+uid=10001(portal) gid=10001(portal) groups=10001(portal)
+sh: 1: ps: not found
+
+--- 2) multi-stage: no pip build artifacts / compilers in final image ---
+gcc: not present (builder tools excluded)
+
+--- 3) image size of deployed image ---
+cloud-portal-web:latest 330MB
+cloud-portal-web:measured 330MB
+cloud-portal-baseline:measured 306MB
+university-cloud-portal-tests:latest 311MB
+university-cloud-portal-app:latest 311MB
+
+=== Observability: docker stats (one sample) ===
+NAME                            CPU %     MEM USAGE / LIMIT     NET I/O
+cloud-portal-web-1              5.16%     114.8MiB / 7.389GiB   7.33kB / 5.54kB
+cloud-portal-db-1               4.30%     22.5MiB / 7.389GiB    8.44kB / 8.95kB
+university-cloud-portal-app-1   0.05%     180.9MiB / 7.389GiB   69.2kB / 113kB
+
+=== Observability: logs commands ===
+$ docker compose logs web --tail 3
+web-1  | [2026-12-03 18:38:08 +0000] [7] [INFO] Using worker: sync
+web-1  | [2026-12-03 18:38:08 +0000] [8] [INFO] Booting worker with pid: 8
+web-1  | [2026-12-03 18:38:08 +0000] [9] [INFO] Booting worker with pid: 9
+$ docker compose logs db --tail 3
+db-1  | 2026-12-03 18:37:47.752 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-12-03 18:37:47.766 UTC [29] LOG:  database system was shut down at 2026-12-03 18:36:52 UTC
+db-1  | 2026-12-03 18:37:47.780 UTC [1] LOG:  database system is ready to accept connections

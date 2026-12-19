@@ -2,6 +2,8 @@
 
 **CSE363 Cloud Computing — Alamein International University**
 
+> **CSE363 submission package:** Milestone A, B and C reports, evidence and declarations are indexed in [submission/README.md](submission/README.md).
+
 A containerised **Flask 3 + Gunicorn + PostgreSQL 16** web application for simulated university laboratory bookings. Students browse a simulated inventory of lab servers, request a future UTC time window, attach an optional private file, and follow the decision. Administrators manage servers, approve or reject requests without double booking, create student accounts, force a password change on first login, and read student activity statistics.
 
 > **Scope note.** The six server records (`lab-cpu-01`, `lab-cpu-02`, `lab-gpu-01`, `lab-mem-01`, `lab-legacy-01`, `lab-arm-01`) are **simulated inventory rows** in PostgreSQL. The portal does not start, stop or create EC2 instances for students. The AWS work is the hosting platform for the portal itself.

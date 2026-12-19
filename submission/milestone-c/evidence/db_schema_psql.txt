@@ -1,0 +1,148 @@
+=== btree_gist extension ===
+  extname   | extversion 
+------------+------------
+ btree_gist | 1.7
+(1 row)
+
+=== tables ===
+                List of relations
+ Schema |         Name          | Type  | Owner  
+--------+-----------------------+-------+--------
+ public | alembic_version       | table | portal
+ public | attachments           | table | portal
+ public | booking_requests      | table | portal
+ public | booking_status_events | table | portal
+ public | servers               | table | portal
+ public | usage_logs            | table | portal
+ public | users                 | table | portal
+(7 rows)
+
+=== full definitions ===
+                                        Table "public.users"
+    Column     |           Type           | Collation | Nullable |              Default              
+---------------+--------------------------+-----------+----------+-----------------------------------
+ id            | integer                  |           | not null | nextval('users_id_seq'::regclass)
+ name          | character varying(120)   |           | not null | 
+ email         | character varying(255)   |           | not null | 
+ password_hash | character varying(255)   |           | not null | 
+ role          | character varying(20)    |           | not null | 
+ created_at    | timestamp with time zone |           | not null | 
+Indexes:
+    "users_pkey" PRIMARY KEY, btree (id)
+    "ix_users_email" UNIQUE, btree (email)
+Check constraints:
+    "ck_user_role" CHECK (role::text = ANY (ARRAY['student'::character varying, 'admin'::character varying]::text[]))
+Referenced by:
+    TABLE "attachments" CONSTRAINT "attachments_uploaded_by_fkey" FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE CASCADE
+    TABLE "booking_requests" CONSTRAINT "booking_requests_student_id_fkey" FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
+    TABLE "booking_status_events" CONSTRAINT "booking_status_events_changed_by_fkey" FOREIGN KEY (changed_by) REFERENCES users(id)
+
+                                          Table "public.servers"
+      Column      |           Type           | Collation | Nullable |               Default               
+------------------+--------------------------+-----------+----------+-------------------------------------
+ id               | integer                  |           | not null | nextval('servers_id_seq'::regclass)
+ name             | character varying(120)   |           | not null | 
+ cpu_cores        | integer                  |           | not null | 
+ ram_gb           | integer                  |           | not null | 
+ storage_gb       | integer                  |           | not null | 
+ operating_system | character varying(80)    |           | not null | 
+ description      | text                     |           | not null | 
+ status           | character varying(20)    |           | not null | 
+ created_at       | timestamp with time zone |           | not null | 
+ updated_at       | timestamp with time zone |           | not null | 
+Indexes:
+    "servers_pkey" PRIMARY KEY, btree (id)
+    "servers_name_key" UNIQUE CONSTRAINT, btree (name)
+Check constraints:
+    "ck_server_cpu" CHECK (cpu_cores > 0)
+    "ck_server_ram" CHECK (ram_gb > 0)
+    "ck_server_status" CHECK (status::text = ANY (ARRAY['available'::character varying, 'busy'::character varying, 'maintenance'::character varying]::text[]))
+    "ck_server_storage" CHECK (storage_gb > 0)
+Referenced by:
+    TABLE "booking_requests" CONSTRAINT "booking_requests_server_id_fkey" FOREIGN KEY (server_id) REFERENCES servers(id) ON DELETE CASCADE
+
+                                       Table "public.booking_requests"
+   Column   |           Type           | Collation | Nullable |                   Default                    
+------------+--------------------------+-----------+----------+----------------------------------------------
+ id         | integer                  |           | not null | nextval('booking_requests_id_seq'::regclass)
+ student_id | integer                  |           | not null | 
+ server_id  | integer                  |           | not null | 
+ start_time | timestamp with time zone |           | not null | 
+ end_time   | timestamp with time zone |           | not null | 
+ purpose    | text                     |           | not null | 
+ status     | character varying(20)    |           | not null | 
+ admin_note | text                     |           |          | 
+ created_at | timestamp with time zone |           | not null | 
+ updated_at | timestamp with time zone |           | not null | 
+Indexes:
+    "booking_requests_pkey" PRIMARY KEY, btree (id)
+    "ex_booking_no_approved_overlap" EXCLUDE USING gist (server_id WITH =, tstzrange(start_time, end_time, '[)'::text) WITH &&) WHERE (status::text = 'approved'::text)
+    "ix_booking_requests_server_id" btree (server_id)
+    "ix_booking_requests_student_id" btree (student_id)
+Check constraints:
+    "ck_booking_status" CHECK (status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying, 'cancelled'::character varying]::text[]))
+    "ck_booking_time_order" CHECK (end_time > start_time)
+Foreign-key constraints:
+    "booking_requests_server_id_fkey" FOREIGN KEY (server_id) REFERENCES servers(id) ON DELETE CASCADE
+    "booking_requests_student_id_fkey" FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
+Referenced by:
+    TABLE "attachments" CONSTRAINT "attachments_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+    TABLE "booking_status_events" CONSTRAINT "booking_status_events_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+    TABLE "usage_logs" CONSTRAINT "usage_logs_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+
+                                           Table "public.usage_logs"
+       Column       |           Type           | Collation | Nullable |                Default                 
+--------------------+--------------------------+-----------+----------+----------------------------------------
+ id                 | integer                  |           | not null | nextval('usage_logs_id_seq'::regclass)
+ booking_request_id | integer                  |           | not null | 
+ actual_start       | timestamp with time zone |           |          | 
+ actual_end         | timestamp with time zone |           |          | 
+ status             | character varying(20)    |           | not null | 
+ created_at         | timestamp with time zone |           | not null | 
+Indexes:
+    "usage_logs_pkey" PRIMARY KEY, btree (id)
+    "ix_usage_logs_booking_request_id" btree (booking_request_id)
+Check constraints:
+    "ck_usage_status" CHECK (status::text = ANY (ARRAY['scheduled'::character varying, 'in_progress'::character varying, 'completed'::character varying]::text[]))
+Foreign-key constraints:
+    "usage_logs_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+
+                                           Table "public.attachments"
+       Column       |           Type           | Collation | Nullable |                 Default                 
+--------------------+--------------------------+-----------+----------+-----------------------------------------
+ id                 | integer                  |           | not null | nextval('attachments_id_seq'::regclass)
+ booking_request_id | integer                  |           | not null | 
+ uploaded_by        | integer                  |           | not null | 
+ original_filename  | character varying(255)   |           | not null | 
+ storage_key        | character varying(512)   |           | not null | 
+ content_type       | character varying(120)   |           | not null | 
+ file_size          | bigint                   |           | not null | 
+ uploaded_at        | timestamp with time zone |           | not null | 
+Indexes:
+    "attachments_pkey" PRIMARY KEY, btree (id)
+    "attachments_storage_key_key" UNIQUE CONSTRAINT, btree (storage_key)
+    "ix_attachments_booking_request_id" btree (booking_request_id)
+    "ix_attachments_uploaded_by" btree (uploaded_by)
+Foreign-key constraints:
+    "attachments_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+    "attachments_uploaded_by_fkey" FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE CASCADE
+
+                                           Table "public.booking_status_events"
+       Column       |           Type           | Collation | Nullable |                      Default                      
+--------------------+--------------------------+-----------+----------+---------------------------------------------------
+ id                 | integer                  |           | not null | nextval('booking_status_events_id_seq'::regclass)
+ booking_request_id | integer                  |           | not null | 
+ from_status        | character varying(20)    |           | not null | 
+ to_status          | character varying(20)    |           | not null | 
+ changed_by         | integer                  |           |          | 
+ note               | text                     |           |          | 
+ created_at         | timestamp with time zone |           | not null | 
+Indexes:
+    "booking_status_events_pkey" PRIMARY KEY, btree (id)
+    "ix_booking_status_events_booking_request_id" btree (booking_request_id)
+Check constraints:
+    "ck_status_event_to" CHECK (to_status::text = ANY (ARRAY['pending'::character varying, 'approved'::character varying, 'rejected'::character varying, 'cancelled'::character varying]::text[]))
+Foreign-key constraints:
+    "booking_status_events_booking_request_id_fkey" FOREIGN KEY (booking_request_id) REFERENCES booking_requests(id) ON DELETE CASCADE
+    "booking_status_events_changed_by_fkey" FOREIGN KEY (changed_by) REFERENCES users(id)
+

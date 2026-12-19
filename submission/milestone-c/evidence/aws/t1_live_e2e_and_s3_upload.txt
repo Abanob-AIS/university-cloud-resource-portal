@@ -1,0 +1,62 @@
+Deleted aborted test object version attachments/037afc7244154c83abdb19e1396cfb97.txt (qtrSbn_MGtNWF_MybtFTbRj48ik46A_7)
+Target Base URL: http://35.171.191.160
+Test Tag: ANTIGRAVITY-E2E-20261207T224744Z
+Temporary users created: student_id=11 (e2e-student-20261207t224744z@example.edu), admin_id=12 (e2e-admin-20261207t224744z@example.edu)
+[PASS] GET /login: HTTP 200
+[PASS] Student login POST /login: HTTP 302 -> /student/dashboard
+[PASS] Student dashboard: HTTP 200
+[PASS] Browse servers: HTTP 200
+[PASS] Resolve server IDs from /student/servers: Found: {'lab-arm-01': 6, 'lab-cpu-01': 1, 'lab-cpu-02': 2, 'lab-gpu-01': 3, 'lab-legacy-01': 5, 'lab-mem-01': 4}
+[PASS] Server detail (lab-cpu-01): HTTP 200
+[PASS] Maintenance server GET blocked: HTTP 200, redirected to http://35.171.191.160/student/servers/5
+[PASS] Maintenance server POST rejected: HTTP 200 at http://35.171.191.160/student/bookings/new/1
+[PASS] Invalid time range rejected: HTTP 200
+[PASS] Create Booking A with S3 attachment: HTTP 302 -> /student/bookings/2
+[PASS] Booking A pending & attachment listed: HTTP 200, att_id=2
+[PASS] Student attachment download redirects to S3 presigned URL: HTTP 302 (presigned URL redacted)
+[PASS] Presigned S3 GET before 300s expiry: HTTP 200, bytes=80
+[PASS] Create Booking B (overlapping pending): HTTP 302 -> /student/bookings/3
+[PASS] Create Booking C (lab-cpu-02 pending): HTTP 302 -> /student/bookings/4
+[PASS] Student booking history lists A, B, C: HTTP 200
+[PASS] Student blocked from /admin/dashboard: HTTP 403
+[PASS] Student blocked from admin approve POST: HTTP 403
+[PASS] Admin login POST /login: HTTP 302 -> /admin/dashboard
+[PASS] Admin dashboard: HTTP 200
+[PASS] Admin booking list shows A, B, C: HTTP 200
+[PASS] Admin booking detail A: HTTP 200
+[PASS] Admin approves Booking A: HTTP 200
+[PASS] Admin conflicting approval of B rejected: HTTP 200
+[PASS] Admin rejects Booking C: HTTP 200
+[PASS] Admin attachment download redirects to S3 presigned URL: HTTP 302 (presigned URL redacted)
+[PASS] Admin blocked from /student/dashboard: HTTP 403
+[PASS] Student history reflects approved/pending/rejected: HTTP 200
+
+=== DB VERIFICATION ===
+ id | student_id | server_id |  status  |                        admin_note                        
+----+------------+-----------+----------+----------------------------------------------------------
+  2 |         11 |         1 | approved | ANTIGRAVITY-E2E-20261207T224744Z Approved
+  3 |         11 |         1 | pending  | 
+  4 |         11 |         2 | rejected | ANTIGRAVITY-E2E-20261207T224744Z Rejected for validation
+(3 rows)
+
+ id | booking_request_id | from_status | to_status |                           note                           
+----+--------------------+-------------+-----------+----------------------------------------------------------
+  2 |                  2 | new         | pending   | Booking request submitted.
+  3 |                  3 | new         | pending   | Booking request submitted.
+  4 |                  4 | new         | pending   | Booking request submitted.
+  5 |                  2 | pending     | approved  | ANTIGRAVITY-E2E-20261207T224744Z Approved
+  6 |                  4 | pending     | rejected  | ANTIGRAVITY-E2E-20261207T224744Z Rejected for validation
+(5 rows)
+
+ id | booking_request_id |  status   
+----+--------------------+-----------
+  1 |                  2 | scheduled
+(1 row)
+
+ id | booking_request_id |          original_filename           |                   storage_key                    | content_type | file_size 
+----+--------------------+--------------------------------------+--------------------------------------------------+--------------+-----------
+  2 |                  2 | antigravity-e2e-20261207T224744Z.txt | attachments/0896230060ce4ae8a9c7696261406a60.txt | text/plain   |        80
+(1 row)
+
+
+PHASE C + INITIAL S3 UPLOAD COMPLETE

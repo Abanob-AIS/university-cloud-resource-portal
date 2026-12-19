@@ -1,0 +1,30 @@
+﻿{
+    "Snapshots": [
+        {
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "cloud-portal-backup-20261207-2251"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "CSE363"
+                }
+            ],
+            "StorageTier": "standard",
+            "TransferType": "standard",
+            "CompletionTime": "2026-12-07T22:52:04.511000+00:00",
+            "FullSnapshotSizeInBytes": 299892736,
+            "SnapshotId": "snap-0a90528735b7dc78b",
+            "VolumeId": "vol-003dc4ec99ae8426f",
+            "State": "completed",
+            "StartTime": "2026-12-07T22:51:27.013000+00:00",
+            "Progress": "100%",
+            "OwnerId": "463639139419",
+            "Description": "cloud-portal db backup 20261207-2251",
+            "VolumeSize": 10,
+            "Encrypted": true,
+            "KmsKeyId": "arn:aws:kms:us-east-1:463639139419:key/4ebc2c65-32a8-4a22-bbea-d4ffcc86c622"
+        }
+    ]
+}

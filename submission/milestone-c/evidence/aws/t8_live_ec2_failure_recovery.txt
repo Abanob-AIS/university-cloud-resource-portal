@@ -1,0 +1,43 @@
+=== Step 1: Baseline /healthz & DB counts ===
+Baseline GET http://35.171.191.160/healthz: HTTP 200 {"status":"ok"}
+NAMES                STATUS
+cloud-portal-web-1   Up 2 hours (healthy)
+cloud-portal-db-1    Up 2 hours (healthy)
+ users 
+-------
+     4
+(1 row)
+
+ servers 
+---------
+       6
+(1 row)
+
+
+=== Step 2: Stop cloud-portal-db-1 only ===
+cloud-portal-db-1
+NAMES                STATUS
+cloud-portal-web-1   Up 2 hours (healthy)
+cloud-portal-db-1    Exited (0) Less than a second ago
+
+During DB outage GET http://35.171.191.160/healthz: HTTP 503 {"status":"database unavailable"}
+=== Step 3: Start cloud-portal-db-1 and measure recovery ===
+cloud-portal-db-1
+
+Recovered GET http://35.171.191.160/healthz: HTTP 200 {"status":"ok"}
+Total interruption elapsed: 13.45s
+=== Step 4: Post-recovery status & DB counts ===
+NAMES                STATUS
+cloud-portal-web-1   Up 2 hours (healthy)
+cloud-portal-db-1    Up 9 seconds (health: starting)
+ users 
+-------
+     4
+(1 row)
+
+ servers 
+---------
+       6
+(1 row)
+
+
